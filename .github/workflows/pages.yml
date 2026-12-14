@@ -1,4 +1,5 @@
 name: Deploy Penalty Omar to GitHub Pages
+# Re-trigger publishing after the latest game refresh
 
 on:
   push:
