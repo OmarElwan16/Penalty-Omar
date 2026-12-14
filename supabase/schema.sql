@@ -33,10 +33,12 @@ begin
   if requested_username !~ '^[a-z0-9_]{3,20}$' then
     raise exception 'Username must be 3-20 characters: letters, numbers, underscores.';
   end if;
+  if requested_username = 'elwanpenaltypros' then
+    raise exception 'That username is reserved. Contact the game owner.';
+  end if;
 
   insert into public.player_profiles (user_id, username, role)
   values (new.id, requested_username, 'player');
-
   return new;
 end;
 $$;
@@ -46,27 +48,31 @@ create trigger penalty_omar_auth_user_created
   after insert on auth.users
   for each row execute procedure public.penalty_omar_create_profile();
 
--- Prevent players from changing their own role, even if they call the API directly.
-create or replace function public.penalty_omar_protect_role()
+create or replace function public.penalty_omar_protect_profile()
 returns trigger
 language plpgsql
 set search_path = public
 as $$
 begin
-  if auth.uid() is not null and new.role is distinct from old.role then
-    raise exception 'Only a trusted administrator can change account roles.';
-  end if;
-  if new.user_id is distinct from old.user_id then
-    raise exception 'Account owner cannot be changed.';
+  if auth.uid() is not null then
+    if new.role is distinct from old.role then
+      raise exception 'Only a trusted administrator can change account roles.';
+    end if;
+    if new.user_id is distinct from old.user_id then
+      raise exception 'Account owner cannot be changed.';
+    end if;
+    if new.username = 'elwanpenaltypros' and old.username is distinct from new.username then
+      raise exception 'That username is reserved.';
+    end if;
   end if;
   return new;
 end;
 $$;
 
-drop trigger if exists penalty_omar_role_guard on public.player_profiles;
-create trigger penalty_omar_role_guard
+drop trigger if exists penalty_omar_profile_guard on public.player_profiles;
+create trigger penalty_omar_profile_guard
   before update on public.player_profiles
-  for each row execute procedure public.penalty_omar_protect_role();
+  for each row execute procedure public.penalty_omar_protect_profile();
 
 alter table public.player_profiles enable row level security;
 revoke all on public.player_profiles from anon;
@@ -81,8 +87,9 @@ drop policy if exists "Players can update their own username" on public.player_p
 create policy "Players can update their own username"
   on public.player_profiles for update to authenticated
   using (user_id = auth.uid())
-  with check (user_id = auth.uid());
+  with check (user_id = auth.uid() and username <> 'elwanpenaltypros');
 
--- After the owner creates their account, promote it from the SQL Editor:
--- update public.player_profiles set role = 'admin'
--- where username = 'elwanpenaltypros';
+-- OWNER SETUP (run only after you have created your owner login):
+-- update public.player_profiles
+-- set username = 'elwanpenaltypros', role = 'admin'
+-- where user_id = (select id from auth.users where email = 'YOUR_OWNER_LOGIN_EMAIL');
