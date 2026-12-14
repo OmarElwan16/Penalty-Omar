@@ -91,7 +91,10 @@ const stage = document.querySelector('.stage');
 const canvas = document.querySelector('#game3d');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
 let sceneFirstFrame=false;
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+const lowPowerDevice=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=4)||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,lowPowerDevice?1:1.35));
+renderer.shadowMap.enabled=!lowPowerDevice;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -264,10 +267,24 @@ const trailPositions=new Float32Array(24*3);const trailGeo=new THREE.BufferGeome
 let width=0,height=0,shots=0,goals=0,saves=0,points=0,mode='cup',dragging=false,locked=false,finished=false,matchStarted=false,lastMatchHudSecond=-1,aimPoint=new THREE.Vector3(0,1.28,goalZ),curve=0,power=.85,trajectory=null,shotTime=0,keeperX=0,keeperFrom=0,keeperTo=0,keeperDiveStart=0,keeperDiveDuration=.38,keeperInterceptTime=0,keeperDiveProgress=0,keeperDiveHeight=0,lastTime=performance.now(),gesture=[],dragWorld=null;
 let bestScores={cup:0,endless:0,practice:0,robot:0,local1v1:0,match:0},modeDifficulties={cup:'medium',endless:'medium',practice:'medium',robot:'medium',local1v1:'medium',match:'medium'},modeTargetSpeeds={cup:'normal',endless:'normal',practice:'slow',robot:'normal',local1v1:'normal',match:'normal'},modeSteering={cup:'standard',endless:'standard',practice:'standard',robot:'standard',local1v1:'standard',match:'standard'},modeDefenderPressure={cup:'standard'},modeMatchLength={match:90},modeCommentary={cup:'on',endless:'on',practice:'on',robot:'on',local1v1:'on',match:'on'};try{Object.assign(bestScores,JSON.parse(localStorage.getItem('penaltyOmar.highScores')||'{}'));Object.assign(modeDifficulties,JSON.parse(localStorage.getItem('penaltyOmar.modeDifficulty')||'{}'));Object.assign(modeTargetSpeeds,JSON.parse(localStorage.getItem('penaltyOmar.modeTargetSpeed')||'{}'));Object.assign(modeSteering,JSON.parse(localStorage.getItem('penaltyOmar.modeSteering')||'{}'));Object.assign(modeDefenderPressure,JSON.parse(localStorage.getItem('penaltyOmar.modeDefenders')||'{}'));Object.assign(modeMatchLength,JSON.parse(localStorage.getItem('penaltyOmar.matchLength')||'{}'));Object.assign(modeCommentary,JSON.parse(localStorage.getItem('penaltyOmar.commentary')||'{}'))}catch{}
 let resultText='';
-function announce(line){const el=document.querySelector('#commentary');if(!el)return;el.hidden=modeCommentary[mode]==='off';if(!el.hidden)el.textContent='STADIUM VOICE · '+line}
+let stadiumSpeechEnabled=localStorage.getItem('penaltyOmar.speech')!=='off';
+let stadiumSpeechLast='';
+function speakStadiumLine(line){
+ if(!stadiumSpeechEnabled||!('speechSynthesis'in window)||!line||line===stadiumSpeechLast)return;
+ stadiumSpeechLast=line;
+ try{window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(line);utterance.lang='en-US';utterance.rate=1.02;utterance.pitch=1.02;utterance.volume=.88;window.speechSynthesis.speak(utterance)}catch(err){console.warn('Stadium voice unavailable:',err)}
+}
+function announce(line){const el=document.querySelector('#commentary');if(!el)return;el.hidden=modeCommentary[mode]==='off';if(!el.hidden){el.textContent='STADIUM VOICE · '+line;speakStadiumLine(line)}}
+const stadiumVoiceButton=document.createElement('button');
+stadiumVoiceButton.type='button';stadiumVoiceButton.id='stadiumVoiceToggle';
+stadiumVoiceButton.textContent='🔊 COMMENTATOR: '+(stadiumSpeechEnabled?'ON':'OFF');
+stadiumVoiceButton.setAttribute('aria-pressed',String(stadiumSpeechEnabled));
+Object.assign(stadiumVoiceButton.style,{position:'fixed',right:'12px',bottom:'12px',zIndex:'30',padding:'10px 13px',border:'1px solid rgba(255,255,255,.24)',borderRadius:'999px',background:'rgba(8,22,16,.88)',color:'#fff',font:'700 11px system-ui',letterSpacing:'.04em',cursor:'pointer',backdropFilter:'blur(10px)'});
+stadiumVoiceButton.addEventListener('click',()=>{stadiumSpeechEnabled=!stadiumSpeechEnabled;localStorage.setItem('penaltyOmar.speech',stadiumSpeechEnabled?'on':'off');stadiumVoiceButton.textContent='🔊 COMMENTATOR: '+(stadiumSpeechEnabled?'ON':'OFF');stadiumVoiceButton.setAttribute('aria-pressed',String(stadiumSpeechEnabled));if(!stadiumSpeechEnabled&&'speechSynthesis'in window)window.speechSynthesis.cancel();else speakStadiumLine('The stadium is ready. Let us play!')});
+document.body.appendChild(stadiumVoiceButton);
 function steeringFactors(){return ({precise:[2.1,3],standard:[3.2,4.2],quick:[4.6,5.8]}[modeSteering[mode]]||[3.2,4.2])}
 const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2(),goalPlane=new THREE.Plane(new THREE.Vector3(0,0,1),-goalZ),groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-.12),scratch=new THREE.Vector3();
-function resize(){const r=stage.getBoundingClientRect();width=r.width;height=r.height;if(!width||!height)return;renderer.setSize(width,height,false);camera.aspect=width/height;camera.fov=width<520?49:43;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(stage);resize();
+function resize(){const r=stage.getBoundingClientRect();width=r.width;height=r.height;if(!width||!height)return;renderer.setSize(width,height,false);camera.aspect=width/height;camera.fov=width<520?49:43;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(stage);window.addEventListener('resize',resize,{passive:true});resize();
 function pointer(e){const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));raycaster.setFromCamera(mouse,camera)}
 function worldOnPlane(plane){return raycaster.ray.intersectPlane(plane,new THREE.Vector3())}
 function constrainTarget(v){return new THREE.Vector3(THREE.MathUtils.clamp(v.x,-goalW*.5-.75,goalW*.5+.75),THREE.MathUtils.clamp(v.y,-.12,goalH+.55),goalZ)}
@@ -318,6 +335,7 @@ const cameraTargetPosition=new THREE.Vector3(),cameraTargetLook=new THREE.Vector
 const previousBallPosition=new THREE.Vector3();
 function animate(now){
  requestAnimationFrame(animate);
+ if(document.hidden){lastTime=now;return;}
  const dt=Math.min(.035,(now-lastTime)/1000);lastTime=now;const sec=now*.001,matchView=mode==='match';
  cameraTargetPosition.set(matchView?11:0,matchView?9.5:4.3,matchView?20:10.7);cameraTargetLook.set(0,matchView?.8:1.2,matchView?2:-8);camera.position.lerp(cameraTargetPosition,.065);camera.lookAt(cameraTargetLook);const targetFov=matchView?58:(width<520?49:43);if(camera.fov!==targetFov){camera.fov=targetFov;camera.updateProjectionMatrix()}
  const targetSpeed=({slow:.48,normal:.8,fast:1.12}[modeTargetSpeeds[mode]]||.8);movingTarget.visible=!matchView;movingTarget.position.x=Math.sin(sec*targetSpeed)*2.05;movingTarget.position.y=1.32+Math.sin(sec*(targetSpeed*1.47)+.8)*.72;targetOuter.rotation.z=sec*.9;targetMid.rotation.z=-sec*1.25;targetCenter.scale.setScalar(1+.08*Math.sin(sec*4));
@@ -339,6 +357,7 @@ function animate(now){
  else if(!dragging){const active=currentPlayer===1?kicker:kicker2;active.root.position.z=1.55+Math.sin(now*.0013)*.035;active.animate(now*.001,'walk');(currentPlayer===1?kicker2:kicker).animate(now*.001,'idle');keeper.animate(now*.001,'idle');for(const d of levelDefenders)if(d.root.visible)d.animate(now*.001,'idle')}
  renderer.render(scene,camera);if(!sceneFirstFrame){sceneFirstFrame=true;document.querySelector('#sceneFallback')?.setAttribute('hidden','')}
 }
+document.addEventListener('visibilitychange',()=>{lastTime=performance.now();if(document.hidden&&'speechSynthesis'in window)window.speechSynthesis.cancel()});
 updateAim(aimPoint);updateHUD();requestAnimationFrame(animate);
 
 
@@ -349,7 +368,7 @@ function adminUnlocked(){adminGate.hidden=true;adminTools.hidden=false;syncAdmin
 function syncAdminControls(){const action=document.querySelector('#adminAction').value;for(const [id,key] of [['adminDifficultyRow','difficulty'],['adminSpeedRow','targetSpeed'],['adminSteeringRow','steering'],['adminDefenderRow','defenders'],['adminMatchLengthRow','matchLength'],['adminCommentaryRow','commentary']])document.querySelector('#'+id).hidden=action!==key;const m=document.querySelector('#adminMode').value;document.querySelector('#adminDifficulty').value=modeDifficulties[m]||'medium';document.querySelector('#adminTargetSpeed').value=modeTargetSpeeds[m]||'normal';document.querySelector('#adminSteering').value=modeSteering[m]||'standard';document.querySelector('#adminDefenders').value=modeDefenderPressure[m]||'standard';document.querySelector('#adminMatchLength').value=modeMatchLength[m]||90;document.querySelector('#adminCommentary').value=modeCommentary[m]||'on'}
 document.querySelector('#adminOpen').addEventListener('click',()=>{adminPanel.hidden=false;lockAdmin()});
 document.querySelector('#adminClose').addEventListener('click',()=>{adminPanel.hidden=true;lockAdmin()});
-function unlockAdmin(){if(document.querySelector('#adminCode').value.trim().toLowerCase()==='penaltypro67'){adminUnlocked();document.querySelector('#adminError').textContent=''}else document.querySelector('#adminError').textContent='Code did not match.'}
+function unlockAdmin(){document.querySelector('#adminError').textContent='Admin login is temporarily disabled until secure server-side authentication is connected. Do not enter or publish your password in this public game.'}
 document.querySelector('#adminUnlock').addEventListener('click',unlockAdmin);document.querySelector('#adminCode').addEventListener('keydown',e=>{if(e.key==='Enter')unlockAdmin()});
 document.querySelector('#adminMode').addEventListener('change',syncAdminControls);document.querySelector('#adminAction').addEventListener('change',syncAdminControls);
 document.querySelector('#adminApply').addEventListener('click',()=>{const selected=document.querySelector('#adminMode').value,action=document.querySelector('#adminAction').value,status=document.querySelector('#adminStatus');
