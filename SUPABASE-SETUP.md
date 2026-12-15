@@ -8,7 +8,7 @@ The game is hosted on GitHub Pages. Supabase supplies authentication and the pro
 3. Paste the complete contents of `supabase/schema.sql` and run it.
 
 ## 2. Choose the sign-in method
-For username-and-password-only accounts, the game can use a generated internal email address. That requires turning **Confirm email** off in Supabase Authentication settings. This means players will not have email-based password recovery. If you want password recovery, use real email addresses instead.
+The game uses usernames with an internal address in the format `username@players.penaltyomar.com`. In Supabase Authentication → Providers → Email, turn **Confirm email** off. These accounts do not have email-based password recovery; players should keep their password safe.
 
 ## 3. Send the public project settings
 In Project Settings → API (or API Keys), copy:
@@ -18,13 +18,14 @@ In Project Settings → API (or API Keys), copy:
 These are intended for browser use. Never share or put the `service_role` / secret key in the game or GitHub.
 
 ## 4. Create the owner account
-Once the sign-in UI is connected and the owner account is created, run this in SQL Editor, replacing the email with the owner login's actual internal email:
+1. Open the game's Admin panel and create your own account using the temporary username `omarowner` and a password you choose. Never share the password.
+2. In Supabase SQL Editor, run this promotion query:
 ```sql
 update public.player_profiles
 set username = 'elwanpenaltypros', role = 'admin'
-where user_id = (select id from auth.users where email = 'YOUR_OWNER_LOGIN_EMAIL');
+where user_id = (select id from auth.users where email = 'omarowner@players.penaltyomar.com');
 ```
-The owner username is reserved so another player cannot claim it. This SQL promotion must be run from the trusted Supabase SQL Editor.
+The owner username `elwanpenaltypros` is reserved so another player cannot claim it. After the query succeeds, sign out and sign back in to refresh admin permissions. This SQL promotion must be run from the trusted Supabase SQL Editor.
 
 ## Security notes
 - New profiles are always created with the `player` role.
