@@ -327,7 +327,7 @@ function steerFlight(e){
  updateAim(new THREE.Vector3(trajectory.controlX,trajectory.controlY,goalZ));
  const rect=canvas.getBoundingClientRect(),last=trajectory.lastPointerX,delta=Number.isFinite(last)?e.clientX-last:0,steering=steeringFactors();trajectory.lastPointerX=e.clientX;curve=THREE.MathUtils.clamp(curve+delta/Math.max(rect.width,1)*steering[0],-1,1);trajectory.sideAccel=curve*steering[1];updateCurveUI();
 }
-function pointerHitsBall(e){const r=canvas.getBoundingClientRect(),projected=ball.position.clone().project(camera),x=r.left+(projected.x*.5+.5)*r.width,y=r.top+(-projected.y*.5+.5)*r.height;return Math.hypot(e.clientX-x,e.clientY-y)<Math.max(36,Math.min(64,r.width*.06))}
+function pointerHitsBall(e){const r=canvas.getBoundingClientRect(),projected=ball.position.clone().project(camera),x=r.left+(projected.x*.5+.5)*r.width,y=r.top+(-projected.y*.5+.5)*r.height,touch=e.pointerType==='touch'||(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches),radius=touch?Math.max(88,Math.min(124,r.width*.14)):Math.max(36,Math.min(64,r.width*.06));return Math.hypot(e.clientX-x,e.clientY-y)<radius}
 canvas.addEventListener('pointerdown',e=>{if(locked||finished||mode==='match'||!pointerHitsBall(e))return;e.preventDefault();try{canvas.setPointerCapture(e.pointerId)}catch{}shoot(.86);if(trajectory)trajectory.lastPointerX=e.clientX});
 canvas.addEventListener('pointermove',e=>{if(trajectory)steerFlight(e)});
 canvas.addEventListener('pointercancel',()=>{});
