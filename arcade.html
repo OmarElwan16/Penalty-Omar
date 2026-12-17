@@ -247,7 +247,7 @@ canvas.addEventListener('pointermove',e=>{
  if(current==='balance')game.tilt=(p.x-game.w/2)/(game.w/2);
  if(current==='paperplane')game.y=p.y;
 });
-canvas.addEventListener('pointerup',e=>{if(expandedGameIds.has(current))expandedPointerUp(gamePoint(e),e)});
+canvas.addEventListener('pointerup',e=>{if(expandedGameIds.has(current))expandedPointerUp(gamePoint(e),e);if(current==='balance'&&game)game.tilt=0});
 canvas.addEventListener('pointercancel',e=>{if(game&&game.aim)game.aim=null;if(game&&game.touchStart)game.touchStart=null});
 window.addEventListener('keydown',e=>{if(expandedGameIds.has(current))expandedKey(e)});
 window.addEventListener('keyup',e=>{if(current==='balance'&&game&&expandedGameIds.has(current))game.tilt=0});
