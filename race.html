@@ -62,7 +62,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 const canvas=document.getElementById('world');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+const compactDevice=matchMedia('(pointer:coarse)').matches||innerWidth<700;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,compactDevice?1.15:1.5));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -76,7 +77,7 @@ scene.fog=new THREE.Fog('#9cc7cb',95,245);
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,500);
 camera.position.set(0,8,18);
 const hemi=new THREE.HemisphereLight('#d9f3ff','#35513b',2.1);scene.add(hemi);
-const sun=new THREE.DirectionalLight('#fff0cf',3.1);sun.position.set(-55,85,35);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-110;sun.shadow.camera.right=110;sun.shadow.camera.top=110;sun.shadow.camera.bottom=-110;scene.add(sun);
+const sun=new THREE.DirectionalLight('#fff0cf',3.1);sun.position.set(-55,85,35);sun.castShadow=true;sun.shadow.mapSize.set(compactDevice?1024:2048,compactDevice?1024:2048);sun.shadow.camera.left=-110;sun.shadow.camera.right=110;sun.shadow.camera.top=110;sun.shadow.camera.bottom=-110;scene.add(sun);
 const fill=new THREE.DirectionalLight('#79d9ff',.85);fill.position.set(65,35,-70);scene.add(fill);
 
 const mat=(color,roughness=.6,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
@@ -218,15 +219,16 @@ function updateHud(){
   if(pos<lastPosition)showToast('NICE OVERTAKE · '+pos+'ND PLACE');lastPosition=pos;
 }
 function startRace(){
-  player.progress=0;player.lane=0;player.speed=.049;ai[0].progress=-.025;ai[1].progress=-.052;ai[2].progress=-.077;
-  ai.forEach(r=>r.speed=.0495+Math.random()*.002);raceClock=0;boost=1;finished=false;started=false;countdown=3;lastPosition=4;
-  $('panelTitle').innerHTML='3';$('panelText').textContent='Get ready…';$('resultLine').textContent='3 LAPS · 4 DRIVERS · ONE WINNER';
-  $('start').textContent='';$('start').disabled=true;$('panel').classList.remove('hide');
+  player.progress=0;player.lane=0;player.speed=.049;
+  ai[0].progress=-.025;ai[1].progress=-.052;ai[2].progress=-.077;
+  ai.forEach(car=>car.speed=.0495+Math.random()*.002);
+  raceClock=0;boost=1;finished=false;started=true;countdown=3;lastPosition=4;steer=0;
+  $('panelTitle').innerHTML='3';$('panelText').textContent='Get ready…';
+  $('resultLine').textContent='3 LAPS · 4 DRIVERS · ONE WINNER';
+  $('start').textContent='RACE STARTING';$('start').disabled=false;
+  $('panel').classList.add('hide');showToast('GET READY!');
 }
-$('start').addEventListener('click',()=>{
-  if(finished||!started&&countdown<=0){startRace();return}
-  if(!started){$('panel').classList.add('hide');countdown=3;started=true}
-});
+$('start').addEventListener('click',()=>{if(!started)startRace()});
 function endRace(){
   finished=true;started=false;
   const pos=1+ai.filter(r=>r.progress>player.progress).length;
@@ -276,13 +278,6 @@ function frame(){
   if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show')}
 }
 frame();
-$('start').addEventListener('click',()=>{
-  if(started)return;
-  if(countdown===3){started=true;countdown=3;return}
-});
-$('start').addEventListener('click',()=>{
-  if(!finished&&started&&countdown===3){$('panel').classList.add('hide')}
-});
 $('panel').classList.remove('hide');
 </script>
 </body>
