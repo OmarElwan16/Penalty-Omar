@@ -26,7 +26,11 @@
 @media(orientation:landscape) and (max-height:520px){.hud{top:6px}.brand span{display:none}.stat{padding:5px 8px}.progress{top:47px}.toast{top:58px}.controls{bottom:7px;padding:0 9px}.pad{width:48px;height:48px;border-radius:13px}.pedal{height:45px;min-width:54px}.help{bottom:58px}.dialog{padding:15px;width:min(390px,90vw)}.dialog h1{font-size:30px;margin:6px}.dialog p{font-size:11px;margin-bottom:10px}.primary{min-height:40px;padding:10px 20px}}
 @media(hover:hover) and (pointer:fine){.controls{opacity:.72}.controls:hover{opacity:1}}
 </style>
-</head>
+<style id="ipad-race-optimizations">
+html,body{width:100%;height:100%;min-height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (pointer:coarse) and (min-width:700px) and (max-width:1100px){.pad{width:68px;height:68px;border-radius:19px;font-size:22px}.pedal{min-width:82px;height:68px;font-size:11px}.controls{padding:0 24px max(18px,env(safe-area-inset-bottom))}.help{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 82px);font-size:10px}.stat{min-width:68px;padding:9px 11px}.stat small{font-size:8px}.brand{font-size:13px}.brand span{font-size:8px}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:700px){.controls{padding:0 16px max(10px,env(safe-area-inset-bottom))}.pad{width:58px;height:58px}.pedal{height:56px;min-width:68px}.help{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 68px)}}
+</style></head>
 <body>
 <canvas id="world"></canvas><div class="vignette"></div>
 <div class="hud">
