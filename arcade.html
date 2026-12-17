@@ -129,6 +129,10 @@ function choose(id){
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>choose(c.dataset.game)));document.getElementById('menuBtn').addEventListener('click',()=>{stop();choose('football')});document.getElementById('startBtn').addEventListener('click',startGame);
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);if(game){
   const oldW=game.w||r.width,oldH=game.h||r.height,sx=r.width/oldW,sy=r.height/oldH;
+  if(current==='dodge'){game.x*=sx;game.y*=sy;game.blocks.forEach(o=>{o.x*=sx;o.y*=sy;o.size*=Math.min(sx,sy)})}
+  if(current==='space'){game.x*=sx;game.y*=sy;game.shots.forEach(o=>{o.x*=sx;o.y*=sy});game.enemies.forEach(o=>{o.x*=sx;o.y*=sy})}
+  if(current==='hoops'){game.ball.x*=sx;game.ball.y*=sy;game.ball.vx*=sx;game.ball.vy*=sy;game.targetX*=sx;game.targetY*=sy;if(game.drag){game.drag.x*=sx;game.drag.y*=sy}}
+  if(current==='fruit')game.fruits.forEach(o=>{o.x*=sx;o.y*=sy;o.size*=Math.min(sx,sy)});
   if(current==='runner'){game.x*=sx;game.y*=sy;game.groundY=r.height*.76;game.obstacles.forEach(o=>{o.x*=sx;o.y*=sy;o.w*=sx;o.h*=sy})}
   if(current==='bubbles')game.bubbles.forEach(b=>{b.x*=sx;b.y*=sy;b.r*=Math.min(sx,sy)});
   if(current==='glider'){game.y*=sy;game.x*=sx;game.gates.forEach(p=>{p.x*=sx;p.gap*=sy;p.gapH*=sy})}
