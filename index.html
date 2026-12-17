@@ -91,6 +91,69 @@ button,.btn{transition:filter .18s,transform .18s,box-shadow .18s}button:active,
 .skinChoice span{display:block;text-align:left}
 .skinChoice small{display:block;color:#a7b59e;font-size:8px;margin-top:3px}
 @media(max-width:600px){#skinMenu{margin:0 8px 10px}.skinChoice{padding:7px 9px}}
+</style>
+<style id="phone-shootout-layout">
+  @media (max-width:760px) and (orientation:portrait){
+    html,body{height:100%;min-height:0;overflow:hidden}
+    .shell{height:100dvh;min-height:0}
+    main{padding:5px 9px 4px;gap:3px}
+    .stage{width:100%;min-height:0;max-height:none;flex:1}
+    .modebar{gap:4px;flex-wrap:wrap;margin:0 0 5px}
+    .modebar button{padding:7px 8px;font-size:8px}
+    .difficultyPick{margin:0 0 4px}
+    .bottom{width:100%;padding:7px 0 2px;gap:8px}
+    .hint{max-width:46%;font-size:8px}
+    .controls{gap:6px}.btn{min-height:43px}
+    .commentary{top:44px;max-width:80%;font-size:8px}
+  }
+  @media (orientation:landscape) and (max-height:600px){
+    html,body{height:100%;min-height:0;overflow:hidden}
+    .shell{height:100dvh;min-height:0}
+    header{height:34px;padding:0 12px}
+    .brand{font-size:15px}.brandIcon{width:25px;height:25px}
+    .brand small,.topright .live,footer{display:none}
+    main{padding:2px 10px;gap:2px}
+    .eyebrow{font-size:7px;margin:0}.title{font-size:25px;line-height:.82}
+    .sub{font-size:7px;margin:3px 0 4px}
+    #skinMenu{margin:0 auto 3px;padding:3px}
+    #skinToggle{padding:5px 8px;font-size:7px}
+    .modebar{gap:3px;margin:0 0 3px}
+    .modebar button{padding:4px 7px;font-size:7px}
+    .difficultyPick{font-size:7px;margin:0 0 2px}
+    .stage{width:100%;min-height:0;max-height:none;flex:1}
+    .bottom{padding:4px 0 0;gap:6px}
+    .hint{font-size:7px;max-width:45%}
+    .btn{height:32px;min-height:32px;padding:0 11px;font-size:11px}
+    .secondary{height:32px;min-height:32px;padding:0 9px}
+    .commentary{top:5px;max-width:72%;font-size:7px;padding:3px 5px}
+    .player-shot-buttons{top:30px}
+    .player-shot-buttons button{padding:4px 7px;font-size:7px}
+    .highscores{font-size:6px;left:5px;bottom:5px;padding:4px}
+    .targetHint{font-size:6px;right:5px;bottom:5px;padding:4px}
+  }
+  body.shootout-mode .shell{height:100dvh;min-height:0}
+  body.shootout-mode header{height:40px}
+  body.shootout-mode main{padding:3px 8px;gap:3px}
+  body.shootout-mode main>.eyebrow,
+  body.shootout-mode main>.title,
+  body.shootout-mode main>.sub,
+  body.shootout-mode #skinMenu,
+  body.shootout-mode #skinControls,
+  body.shootout-mode .modebar,
+  body.shootout-mode .difficultyPick{display:none!important}
+  body.shootout-mode .stage{width:100%;max-height:none;min-height:0;flex:1}
+  body.shootout-mode .highscores{display:none}
+  body.shootout-mode .commentary{top:7px;max-width:78%;font-size:8px}
+  body.shootout-mode .bottom{width:100%;padding:5px 0 0;gap:8px}
+  body.shootout-mode .hint{max-width:45%;font-size:8px}
+  body.shootout-mode footer{display:none}
+  @media(orientation:landscape) and (max-height:600px){
+    body.shootout-mode header{height:0;padding:0;border:0;overflow:hidden}
+    body.shootout-mode main{padding:2px 7px}
+    body.shootout-mode .stage{min-height:0;max-height:none}
+    body.shootout-mode .bottom{padding:3px 0 0}
+    body.shootout-mode .commentary{top:3px}
+  }
 </style></head><body>
 <div class="shell"><header><div class="brand"><div class="brandIcon">✳</div><div>FIELD NOTES<small>ARCADE FOOTBALL / 01</small></div></div><div class="topright"><span class="live"><i class="dot"></i> STADIUM LIGHTS ON</span><span>EST. 90+4'</span><button class="admin-open" id="adminOpen" type="button">ADMIN</button></div></header>
 <div class="admin-panel" id="adminPanel" hidden><button id="adminClose" class="admin-close" type="button">×</button><section id="adminGate"><div class="admin-tag">PENALTY OMAR · PLAYER ACCOUNT</div><h2 id="accountHeading">Sign in</h2><p id="accountIntro">Use your player username and password. New players can create an account here.</p><label class="admin-label" for="accountUsername">Username</label><input id="accountUsername" type="text" autocomplete="username" maxlength="20" placeholder="3–20 letters, numbers or _"><label class="admin-label" for="accountPassword">Password</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="Password"><button id="adminUnlock" class="btn" type="button">Sign in</button><button id="accountSignup" class="admin-tool" type="button">Create player account</button><button id="accountSignout" class="admin-tool" type="button" hidden>Sign out</button><div id="accountStatus" aria-live="polite"></div><div id="adminError" aria-live="polite"></div><p class="account-note">Player accounts are stored securely by Supabase. Use a password you do not use elsewhere. Username-only accounts cannot use email password recovery.</p></section><section id="adminTools" hidden><div class="admin-tag">OWNER TOOLS</div><h2>Game controls</h2><label class="admin-label">Choose a mode<select id="adminMode"><option value="cup">Levels</option><option value="endless">Endless</option><option value="practice">Practice</option><option value="match">1v1 match</option><option value="robot">Robot match</option><option value="local1v1">Penalty shootout</option></select></label><label class="admin-label">What should happen?<select id="adminAction"><option value="restart">Start or restart this mode</option><option value="difficulty">Set this mode's difficulty</option><option value="targetSpeed">Set this mode's target speed</option><option value="clearScore">Clear this mode's high score</option><option value="steering">Set shot steering</option><option value="defenders">Set Levels defender pressure</option><option value="matchLength">Set match length</option><option value="commentary">Turn stadium voice on or off</option></select></label><label class="admin-label" id="adminDifficultyRow">Keeper difficulty<select id="adminDifficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><label class="admin-label" id="adminSpeedRow" hidden>Target speed<select id="adminTargetSpeed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></label><label class="admin-label" id="adminSteeringRow" hidden>Shot steering<select id="adminSteering"><option value="precise">Precise</option><option value="standard" selected>Standard</option><option value="quick">Quick</option></select></label><label class="admin-label" id="adminDefenderRow" hidden>Level defenders<select id="adminDefenders"><option value="off">Off</option><option value="standard" selected>Standard</option><option value="heavy">Heavy</option></select></label><label class="admin-label" id="adminMatchLengthRow" hidden>Match length<select id="adminMatchLength"><option value="60">60 seconds</option><option value="90" selected>90 seconds</option><option value="120">120 seconds</option></select></label><label class="admin-label" id="adminCommentaryRow" hidden>Stadium voice<select id="adminCommentary"><option value="on" selected>On</option><option value="off">Off</option></select></label><button id="adminApply" class="admin-tool" type="button">Apply to selected mode</button><div id="adminStatus" aria-live="polite"></div><button id="adminClearScores" class="admin-tool" type="button">Clear all high scores</button><p>Settings and high scores stay on this device.</p></section></div><main><div class="eyebrow">The deciding moment</div><h1 class="title">One kick. <span>All in.</span></h1><p class="sub">AIM · ADD SPIN · BEAT THE KEEPER</p><div id="skinMenu" hidden aria-label="Choose player skin"><button class="skinChoice active" type="button" data-skin="omar"><span>OMAR ORIGINAL<small>CLASSIC PLAYER</small></span></button><button class="skinChoice" type="button" data-skin="steve"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEOklEQVR4AexaT0gVQRj/ZpMudYpMQZOKIshTEeSl0ISyOkZIBkqHTmkE1UXoFORBgkjqGHSw6M8xUgMr6OIh6tIliDJT0LpmmGbb/J7ve4zDvLfjm3lvd2WXfm++mfm+b77vN9/u5u4GFHEcvzYSlsLp81fDUohwH/t0JAGIcPjGMTIBc0BDXT2ZgLmkw4qApCfhEl9GgAt768E2q4D1sIsuOVhVwLnrL8kEXnhmbpZM4Pkkt0GpezzmxuY7qBR+bW0nIKxtpcXaNlqoPUp/8ghqj1Bj93hYCnGTY1UBTzunyAQ1+AUKaCkMaDkUshW0LCd/U438JRrt35Fr+efwwb0EcD/O1ooAmwCReCgVAdnQP0kESEDyHTcnCyQg8bfvPhEAGbpxwoqAN++/E8CBQga4j1bgR0MoSUDy2nCiulYE2ETMO6/qmkhR55MgWxHQemA7ARwwZAD9jSKkGplpIFv0VZhIUeeTIFsRUCrQJVnmyzJTlHspvaTOWRFw5nETmYCkApLZQ5CQhUBC9ldakveFMHfxw4VQTudkvvjhAggZ49WEvlYwNnhCqOjr2UcqwrtEKuieECpeDJ4Uo9IHo7enmXqlD+CilCf/1pCKQxtGaPHD7Rwg688S9AD1fpg/zt6ZDoF8t9Do+lF9YwW07G4kgMo8YGsCuzM9O8AYz1ezNRJQzQDiXstIwMTnaQLKDQ62JrA/098NGOP5arYBziMVp5qbCBh+tYGA+YEBYnQNzRDr8knXPnsrVAEbAD4AyABk4MGeLaTi2f1BAjbuv0wA++V19BYxAA/7Ggjg2LjV7aPINFaAbrRpZxMB+jj3W+q2EcD9qBa+gCg923n4Amz1VT0rAlQDV/nC5m5XF6vsXf1ZE9D1s3XVwtzZ9qSTxVS21gSkMjuLoK0IKLb7Fv4Tr2JFQDWyeHSpsbCMEKIgV1qIJMD1ImNKQK8oIQRurwQShBAkb2U52WRrGtP9mXSKjUUSUMxQHf8y1KZ21yQLsZIwjOQ9P5c8yyAEciXhhYBKBlhp37ETgHIvliQqoticr3FvBEzM/aC1/J9g/usU+by+wJ+JlKixQJ5nQoXIH+qYSc6rFWzH668UZOjr83p/c39/Tl8f1/vwZYKuB3+APh5JQJTCep/3dgqklaiMgLTunK+4swrwxWRa/WQVkNad8xV3VgG+mEyrn6wC0rpzvuLOKsAXk2n1s+4qYK0b4Z2A5x+/hSrkE59V/6ICZGX5NMjL+/+o9bwTgAX52wDISUdFCEh60mp8FSGAvw1QF0qq7EwAfxvA5yy+AQDwTQCAd/kqWI/PdbbnlnXx7h/gPrdsx35ciXUmAAHg24Bdfa8hlgXYA2UZOxp5IcAxhljNvRHg8nosTga8ERBnEi5rOxOAt0Fp3X0Q50wAnKQZGQFp3j0fsWcV4IPFNPtIRAXg2wKgHCJdbf4DAAD//5lDsZcAAAAGSURBVAMAa7nCc6AKS7kAAAAASUVORK5CYII=" alt="Steve pixel skin"><span>STEVE<small>NEW SKIN</small></span></button></div><div class="modebar" aria-label="Game mode"><button data-mode="cup">LEVELS · 5</button><button data-mode="endless">ENDLESS</button><button data-mode="practice">PRACTICE</button><button data-mode="match">1V1 MATCH</button><button data-mode="robot">ROBOT MATCH</button><button data-mode="local1v1">PENALTY SHOOTOUT</button><button id="skinToggle" type="button" aria-expanded="false">PLAYER SKINS</button></div><label class="difficultyPick">KEEPER <select id="difficulty"><option value="easy">EASY</option><option value="medium" selected>MEDIUM</option><option value="hard">HARD</option></select></label>
@@ -424,7 +487,7 @@ document.querySelector('#startMatch').addEventListener('click',()=>{matchStarted
 document.querySelectorAll('[data-player-shot]').forEach(button=>button.addEventListener('click',()=>{const player=Number(button.dataset.playerShot);if(mode==='match')matchShot(player);else if(mode==='local1v1'&&currentPlayer===player)shoot(1)}));
 document.querySelector('#shoot').addEventListener('click',()=>shoot(1));document.querySelector('#difficulty').addEventListener('change',e=>{difficulty=e.target.value;modeDifficulties[mode]=difficulty;try{localStorage.setItem('penaltyOmar.modeDifficulty',JSON.stringify(modeDifficulties))}catch{}resetGame()});
 document.querySelector('#reset').addEventListener('click',resetGame);
-document.querySelectorAll('.modebar button').forEach(button=>button.addEventListener('click',()=>{mode=button.dataset.mode;resetGame()}));
+document.querySelectorAll('.modebar button').forEach(button=>button.addEventListener('click',()=>{mode=button.dataset.mode;document.body.classList.toggle('shootout-mode',mode==='local1v1');resetGame()}));
 window.addEventListener('keydown',e=>{heldKeys[e.code]=true;const key=e.key.toLowerCase();if(key==='r'){document.querySelector('#reset').click();return}if(mode==='match'){if(e.code==='ShiftLeft'||e.code==='ShiftRight'){e.preventDefault();matchShot(1)}if(e.code==='Space'){e.preventDefault();matchShot(2)}return}if(key==='q'){curve=THREE.MathUtils.clamp(curve-.08,-1,1);if(trajectory)trajectory.sideAccel=curve*steeringFactors()[1];updateCurveUI();updateTrail();return}if(key==='e'){curve=THREE.MathUtils.clamp(curve+.08,-1,1);if(trajectory)trajectory.sideAccel=curve*4.2;updateCurveUI();updateTrail();return}if(mode==='local1v1'){const p1=currentPlayer===1,shootKey=p1?(e.code==='ShiftLeft'||e.code==='ShiftRight'):e.code==='Space';if(shootKey){e.preventDefault();shoot(1);return}const k=p1?{l:e.key==='ArrowLeft',r:e.key==='ArrowRight',u:e.key==='ArrowUp',d:e.key==='ArrowDown'}:{l:key==='a',r:key==='d',u:key==='w',d:key==='s'};const step=.22;if(k.l)updateAim(aimPoint.clone().add(new THREE.Vector3(-step,0,0)));if(k.r)updateAim(aimPoint.clone().add(new THREE.Vector3(step,0,0)));if(k.u)updateAim(aimPoint.clone().add(new THREE.Vector3(0,step,0)));if(k.d)updateAim(aimPoint.clone().add(new THREE.Vector3(0,-step,0)));return}if(e.code==='Space'||e.code==='ShiftLeft'){e.preventDefault();shoot(1)}const step=.22;if(e.key==='ArrowLeft')updateAim(aimPoint.clone().add(new THREE.Vector3(-step,0,0)));if(e.key==='ArrowRight')updateAim(aimPoint.clone().add(new THREE.Vector3(step,0,0)));if(e.key==='ArrowUp')updateAim(aimPoint.clone().add(new THREE.Vector3(0,step,0)));if(e.key==='ArrowDown')updateAim(aimPoint.clone().add(new THREE.Vector3(0,-step,0)))});
 window.addEventListener('keyup',e=>{heldKeys[e.code]=false});
 
