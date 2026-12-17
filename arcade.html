@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="index,follow"><meta name="theme-color" content="#080d18"><title>Zanzoni Arcade</title>
-<meta name="description" content="Play 12 browser games in Zanzoni Arcade, with touch-friendly controls for phones, tablets, iPads, and computers.">
+<meta name="description" content="Play 16 browser games in Zanzoni Arcade, adapted for phones, tablets, iPads, laptops, and desktop computers.">
 <meta name="robots" content="index,follow">
 <style>
 :root{--bg:#080d18;--panel:#101a2b;--line:#263750;--muted:#9aabc2;--ink:#f3f7ff;--lime:#c5f36a;--cyan:#65dff2;--pink:#ff6db3}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d3651 0,transparent 48%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.12em}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--lime),var(--cyan));display:grid;place-items:center;color:#09111b;font-size:23px;box-shadow:0 8px 28px #7fe5c633}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:3px}.private{border:1px solid #42566e;background:#101a2b;padding:8px 12px;border-radius:99px;color:#cde6a4;font-size:11px;letter-spacing:.1em}.hero{padding:26px 0 18px}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:.22em;font-weight:800}.hero h1{font-size:clamp(34px,6vw,62px);line-height:.98;letter-spacing:-.055em;margin:10px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.6;margin:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}.card{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#15243a,#0d1625);color:var(--ink);padding:0;min-height:190px;transition:.18s transform,.18s border-color}.card:hover{transform:translateY(-4px);border-color:#9ab7d3}.card.active{border-color:var(--lime);box-shadow:0 0 0 1px #c5f36a44,0 12px 36px #0005}.art{height:104px;display:grid;place-items:center;font-size:52px;background:radial-gradient(circle at 50% 70%,#35516b,#17283c 62%,#111c2d)}.card:nth-child(2) .art{background:radial-gradient(circle,#314d54,#12252e 70%)}.card:nth-child(3) .art{background:radial-gradient(circle,#55375b,#24182f 70%)}.card:nth-child(4) .art{background:radial-gradient(circle,#46522f,#1b281c 70%)}.meta{padding:12px 14px}.meta b{display:block;font-size:14px}.meta span{display:block;color:var(--muted);font-size:11px;margin-top:5px}.tag{position:absolute;right:10px;top:10px;border:1px solid #ffffff38;background:#08111dbb;padding:5px 8px;border-radius:99px;font-size:9px;letter-spacing:.1em}.playarea{border:1px solid var(--line);border-radius:22px;background:#0d1727;overflow:hidden;box-shadow:0 18px 55px #0005}.playhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}.playhead strong{font-size:13px;letter-spacing:.06em}.playhead span{color:var(--muted);font-size:11px}.back{border:1px solid #3a506b;background:#17263a;color:#eaf3ff;padding:8px 12px;border-radius:10px;font-size:11px}.stage{height:min(68svh,650px);min-height:360px;position:relative;background:#060b13}.stage iframe{width:100%;height:100%;border:0;background:#101510}.stage iframe.hidden{display:none}.gamecanvas{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#07101bdc;padding:20px;text-align:center}.overlay[hidden]{display:none}.dialog{max-width:430px}.dialog h2{font-size:30px;margin:0 0 8px}.dialog p{color:var(--muted);line-height:1.5}.primary{border:0;border-radius:12px;background:var(--lime);color:#0b1420;font-weight:900;padding:12px 22px;margin-top:8px}.hint{color:var(--muted);font-size:11px;padding:12px 16px;border-top:1px solid var(--line)}.footer{color:#75869d;font-size:10px;line-height:1.5;padding:20px 2px}.hidden{display:none!important}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-height:500px) and (orientation:landscape){.stage{height:68svh;min-height:220px}}@media(max-width:520px){.wrap{padding:14px}.top{margin-bottom:12px}.grid{gap:9px}.card{min-height:165px}.art{height:88px;font-size:43px}.stage{height:min(64svh,650px);min-height:340px}.hero{padding-top:16px}}
@@ -54,7 +54,16 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gameca
 @media(min-width:700px) and (max-width:1100px) and (orientation:landscape){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{min-height:165px}.card .art{height:90px;font-size:48px}}
 @media(max-width:699px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{min-height:150px}.card .art{height:78px;font-size:40px}.stage{min-height:340px}}
 @media(orientation:landscape) and (max-height:520px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.stage{height:calc(100svh - 160px);min-height:190px}}
-</style></head><body><main class="wrap"><header class="top"><div class="brand"><div class="mark">✦</div><div>ZANZONI<small>ARCADE LAB</small></div></div><div class="private">● 12 GAMES · PLAY NOW</div></header><section class="hero"><div class="eyebrow">PLAY SOMETHING NEW</div><h1>Pick your next<br>high score.</h1><p>All eight games in one place. Pick a game and play on iPad, tablet, phone, or computer.</p></section>
+</style><style id="all-device-arcade-v16">
+.grid{grid-auto-rows:1fr}.card{min-width:0;min-height:166px}.meta b{overflow-wrap:anywhere}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gamecanvas{touch-action:none;overscroll-behavior:contain}.stage{width:100%;min-height:340px}
+@media(min-width:1101px){.wrap{max-width:1320px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{min-height:178px}.card .art{height:104px}.stage{height:min(72vh,780px)}}
+@media(min-width:700px) and (max-width:1100px){.wrap{padding:clamp(18px,3vw,30px)}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{min-height:164px}.card .art{height:92px;font-size:48px}.meta{padding:10px}.meta b{font-size:13px}.meta span{font-size:10px}.stage{height:64dvh;min-height:390px}.playhead{padding:14px 18px}.back{min-height:44px;padding:10px 15px}}
+@media(min-width:700px) and (max-width:1100px) and (orientation:portrait){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stage{height:56dvh;min-height:450px}}
+@media(max-width:699px){.wrap{padding:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{min-height:148px;border-radius:14px}.card .art{height:76px;font-size:40px}.meta{padding:9px}.meta b{font-size:12px}.meta span{font-size:10px;line-height:1.3}.stage{height:62dvh;min-height:340px}.playhead{padding:11px}.back{min-height:42px}}
+@media(max-height:520px) and (orientation:landscape){.wrap{padding:8px 14px}.top{margin-bottom:5px}.hero{padding:7px 0}.hero h1{font-size:30px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:9px 0}.card{min-height:112px}.card .art{height:52px;font-size:30px}.meta{padding:5px 7px}.stage{height:calc(100dvh - 145px);min-height:190px}.playarea{border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.card,.card .art{transition:none}.card:hover{transform:none}}
+</style></head><body><main class="wrap"><header class="top"><div class="brand"><div class="mark">✦</div><div>ZANZONI<small>ARCADE LAB</small></div></div><div class="private">● 16 GAMES · PLAY NOW</div></header><section class="hero"><div class="eyebrow">PLAY SOMETHING NEW</div><h1>Pick your next<br>high score.</h1><p>All eight games in one place. Pick a game and play on iPad, tablet, phone, or computer.</p></section>
 <section class="grid" id="cards"><button class="card active" data-game="football"><span class="tag">ORIGINAL</span><div class="art">⚽</div><div class="meta"><b>Penalty Omar</b><span>3D football • aim & curve</span></div></button><button class="card" data-game="dodge"><span class="tag">NEW</span><div class="art">⚡</div><div class="meta"><b>Neon Dodge</b><span>Reflexes • survive the fall</span></div></button><button class="card" data-game="space"><span class="tag">NEW</span><div class="art">🚀</div><div class="meta"><b>Star Patrol</b><span>Arcade shooter • defend the sky</span></div></button><button class="card" data-game="hoops"><span class="tag">NEW</span><div class="art">🏀</div><div class="meta"><b>Hoop Rush</b><span>Basketball • drag to shoot</span></div></button>
 <button class="card" data-game="fruit"><span class="tag">KIDS</span><div class="art">🍓</div><div class="meta"><b>Fruit Fiesta</b><span>Quick taps • collect the fruit</span></div></button>
 <button class="card" data-game="memory"><span class="tag">ALL AGES</span><div class="art">🧠</div><div class="meta"><b>Memory Match</b><span>Find all the pairs • brain break</span></div></button>
@@ -63,13 +72,17 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gameca
 <button class="card" data-game="runner"><span class="tag">NEW</span><div class="art">🏃</div><div class="meta"><b>Pixel Dash</b><span>Jump • dodge • chase your high score</span></div></button>
 <button class="card" data-game="bubbles"><span class="tag">NEW</span><div class="art">🫧</div><div class="meta"><b>Bubble Burst</b><span>Pop colorful bubbles before time runs out</span></div></button>
 <button class="card" data-game="connect"><span class="tag">2 PLAYERS</span><div class="art">🔴</div><div class="meta"><b>Connect Four</b><span>Take turns • connect four in a row</span></div></button>
-<button class="card" data-game="bricks"><span class="tag">NEW</span><div class="art">🧱</div><div class="meta"><b>Brick Breaker</b><span>Move the paddle • clear every brick</span></div></button></section>
+<button class="card" data-game="bricks"><span class="tag">NEW</span><div class="art">🧱</div><div class="meta"><b>Brick Breaker</b><span>Move the paddle • clear every brick</span></div></button>
+<button class="card" data-game="glider"><span class="tag">NEW</span><div class="art">🪂</div><div class="meta"><b>Sky Glider</b><span>Tap to fly • weave through the gates</span></div></button>
+<button class="card" data-game="golf"><span class="tag">NEW</span><div class="art">⛳</div><div class="meta"><b>Mini Golf Tour</b><span>Drag to putt • complete three holes</span></div></button>
+<button class="card" data-game="color"><span class="tag">NEW</span><div class="art">🎨</div><div class="meta"><b>Color Catch</b><span>Match each falling color • beat the clock</span></div></button>
+<button class="card" data-game="quiz"><span class="tag">BRAIN GAME</span><div class="art">💡</div><div class="meta"><b>Quiz Quest</b><span>Ten quick questions • test your knowledge</span></div></button></section>
 <section class="playarea"><div class="playhead"><div><strong id="gameTitle">PENALTY OMAR</strong><br><span id="gameSub">Original 3D football game</span></div><button class="back" id="menuBtn">← GAME SELECT</button></div><div class="stage" id="stage"><iframe id="footballFrame" title="Penalty Omar game"></iframe><iframe id="raceFrame" title="Turbo Circuit 3D racing game" class="hidden"></iframe><canvas id="gameCanvas" class="gamecanvas hidden"></canvas><div id="mazePad" class="maze-pad" aria-label="Maze movement controls">
   <button class="up" data-dir="up" aria-label="Move up">↑</button>
   <button class="left" data-dir="left" aria-label="Move left">←</button>
   <button class="down" data-dir="down" aria-label="Move down">↓</button>
   <button class="right" data-dir="right" aria-label="Move right">→</button>
-</div><div class="overlay hidden" id="overlay"><div class="dialog"><h2 id="overlayTitle">Ready?</h2><p id="overlayText">Press start when you're ready.</p><button class="primary" id="startBtn">START GAME</button></div></div></div><div class="hint" id="hint">Tap the ball to shoot. Drag or move during flight to steer your shot.</div></section><footer class="footer">ZANZONI ARCADE • All 12 games in one place • Best scores stay on this device.</footer></main>
+</div><div class="overlay hidden" id="overlay"><div class="dialog"><h2 id="overlayTitle">Ready?</h2><p id="overlayText">Press start when you're ready.</p><button class="primary" id="startBtn">START GAME</button></div></div></div><div class="hint" id="hint">Tap the ball to shoot. Drag or move during flight to steer your shot.</div></section><footer class="footer">ZANZONI ARCADE • All 16 games in one place • Best scores stay on this device.</footer></main>
 <script>
 const frame=document.getElementById('footballFrame'),raceFrame=document.getElementById('raceFrame'),canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d'),overlay=document.getElementById('overlay'),title=document.getElementById('gameTitle'),sub=document.getElementById('gameSub'),hint=document.getElementById('hint');
 const titles={football:['PENALTY OMAR','Original 3D football game','Tap the ball to shoot. Drag during flight to steer; the touch target is larger on phones and tablets.'],dodge:['NEON DODGE','Reflex challenge','Touch and drag left or right to move. Keyboard: ← → or A / D. Avoid the falling blocks.'],space:['STAR PATROL','Arcade space shooter','Touch and drag anywhere to steer; keep holding to fire. Keyboard: ← → / A / D + SPACE.'],hoops:['HOOP RUSH','One-touch basketball','Drag back from the ball, then release to launch. Works with touch or mouse. Score in 45 seconds.'],
@@ -79,7 +92,11 @@ maze:['CRYSTAL MAZE','A little adventure for curious minds','Find the three crys
 runner:['PIXEL DASH','Endless running challenge','Tap anywhere or press Space / ↑ to jump over obstacles. Your runner and obstacles scale to the screen.'],
 bubbles:['BUBBLE BURST','A colorful quick-play challenge','Tap or click the bubbles to pop them. Golden bubbles are worth extra points.'],
 connect:['CONNECT FOUR','Two-player strategy game','Take turns dropping red and yellow counters. Connect four horizontally, vertically, or diagonally. Tap a column or use ← → and Enter.'],
-bricks:['BRICK BREAKER','Classic paddle arcade','Move the paddle with your finger, mouse, or ← → keys. Keep the ball in play and clear every brick.']};
+bricks:['BRICK BREAKER','Classic paddle arcade','Move the paddle with your finger, mouse, or ← → keys. Keep the ball in play and clear every brick.'],
+glider:['SKY GLIDER','A one-touch flying adventure','Tap the screen or press Space / ↑ to flap. Fly through the open gaps without touching the gates.'],
+golf:['MINI GOLF TOUR','A relaxing putting challenge','Drag back from the ball, then release to putt. Complete three little courses in as few strokes as you can.'],
+color:['COLOR CATCH','A fast color-matching challenge','Tap one of the three color pads at the bottom to match the falling orb. Keyboard: 1, 2, or 3.'],
+quiz:['QUIZ QUEST','Ten bite-sized questions','Tap an answer or press 1–4. See how many questions you can get right.']};
 let current='football',raf=0,game=null,keys={};
 function decodeFootball(){frame.src='https://omarelwan16.github.io/Penalty-Omar/index.html'}decodeFootball();
 function showOverlay(h,p,b='START GAME'){document.getElementById('overlayTitle').textContent=h;document.getElementById('overlayText').textContent=p;document.getElementById('startBtn').textContent=b;overlay.classList.remove('hidden')}
@@ -103,7 +120,9 @@ function choose(id){
     };
     const info=intros[id]||['READY?','Press play when you are ready.'];
     const extra={runner:['PIXEL DASH','Jump over the obstacles. Tap the screen or press Space to jump.'],bubbles:['BUBBLE BURST','Pop as many bright bubbles as you can before the clock reaches zero.'],connect:['CONNECT FOUR','Two players share the screen. Take turns, and be the first to connect four.'],bricks:['BRICK BREAKER','Slide the paddle to bounce the ball and break every brick.']};
+    const latest={glider:['SKY GLIDER','Tap or press Space to flap your glider through the gates.'],golf:['MINI GOLF TOUR','Pull back from the ball and release to putt through three holes.'],color:['COLOR CATCH','Tap the matching color pad at the bottom before the orb reaches it.'],quiz:['QUIZ QUEST','Answer ten quick questions. Tap an answer or use keys 1–4.']};
     if(extra[id]){info[0]=extra[id][0];info[1]=extra[id][1]}
+    if(latest[id]){info[0]=latest[id][0];info[1]=latest[id][1]}
     showOverlay(info[0],info[1],'PLAY NOW');
   }
 }
@@ -112,6 +131,9 @@ function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelR
   const oldW=game.w||r.width,oldH=game.h||r.height,sx=r.width/oldW,sy=r.height/oldH;
   if(current==='runner'){game.x*=sx;game.y*=sy;game.groundY=r.height*.76;game.obstacles.forEach(o=>{o.x*=sx;o.y*=sy;o.w*=sx;o.h*=sy})}
   if(current==='bubbles')game.bubbles.forEach(b=>{b.x*=sx;b.y*=sy;b.r*=Math.min(sx,sy)});
+  if(current==='glider'){game.y*=sy;game.x*=sx;game.gates.forEach(p=>{p.x*=sx;p.gap*=sy;p.gapH*=sy})}
+  if(current==='golf'){game.ball.x*=sx;game.ball.y*=sy;game.cup.x*=sx;game.cup.y*=sy;game.ball.vx*=sx;game.ball.vy*=sy;game.obstacles.forEach(o=>{o.x*=sx;o.y*=sy;o.w*=sx;o.h*=sy})}
+  if(current==='color')game.orbs.forEach(o=>{o.x*=sx;o.y*=sy;o.r*=Math.min(sx,sy)});
   if(current==='bricks'){game.paddleX*=sx;game.paddleY=r.height-42;game.paddleW=Math.max(82,Math.min(150,r.width*.22));game.ball.x*=sx;game.ball.y*=sy;game.ball.vx*=sx;game.ball.vy*=sy;game.bricks.forEach(b=>{b.x*=sx;b.y*=sy;b.w*=sx;b.h*=sy})}
   game.w=r.width;game.h=r.height;
 }}
@@ -120,6 +142,9 @@ window.addEventListener('keydown',e=>{
   if(!game||game.over)return;
   const key=e.key.toLowerCase();
   if(current==='runner'&&(key===' '||key==='arrowup'||key==='w')){e.preventDefault();jumpRunner()}
+  if(current==='glider'&&(key===' '||key==='arrowup'||key==='w')){e.preventDefault();flapGlider()}
+  if(current==='color'&&['1','2','3'].includes(key))game.selected=Number(key)-1;
+  if(current==='quiz'&&['1','2','3','4'].includes(key))chooseQuizIndex(Number(key)-1);
   if(current==='connect'){
     if(key==='arrowleft'){game.selectedCol=Math.max(0,game.selectedCol-1);e.preventDefault()}
     if(key==='arrowright'){game.selectedCol=Math.min(6,game.selectedCol+1);e.preventDefault()}
@@ -142,6 +167,10 @@ if(current==='maze')Object.assign(game,createMazeGame());
 if(current==='runner')Object.assign(game,{x:w*.2,y:h*.76-20,groundY:h*.76,vy:0,jumping:false,obstacles:[],spawn:0,speed:280,score:0});
 if(current==='bubbles')Object.assign(game,{bubbles:[],spawn:0,remaining:40,score:0,misses:0});
 if(current==='connect')Object.assign(game,{board:Array.from({length:6},()=>Array(7).fill(0)),turn:1,selectedCol:3,moves:0,boardRect:null});
+if(current==='glider')Object.assign(game,{x:w*.23,y:h*.46,vy:0,gates:[],spawn:0,score:0,passed:0});
+if(current==='golf')Object.assign(game,createGolfGame(w,h));
+if(current==='color')Object.assign(game,{orbs:[],spawn:0,remaining:45,score:0,lives:3,selected:0,serial:0});
+if(current==='quiz')Object.assign(game,{questions:quizQuestions(),index:0,score:0,answered:false,nextAt:0,feedback:'',answerRects:[]});
 if(current==='bricks'){
   const cols=Math.max(5,Math.min(10,Math.floor(w/66))),gap=7,bw=(w-32-gap*(cols-1))/cols;
   const bricks=[];
@@ -151,7 +180,7 @@ if(current==='bricks'){
 raf=requestAnimationFrame(loop)}
 function endGame(msg){if(!game||game.over)return;game.over=true;let s=Math.floor(game.score||game.made*100);let record=best(current,s);showOverlay(msg,`Score: ${s} • Best: ${record}`,'PLAY AGAIN')}
 function text(t,x,y,size=16,color='#f4f7ff',align='left'){ctx.fillStyle=color;ctx.font=`800 ${size}px system-ui`;ctx.textAlign=align;ctx.fillText(t,x,y)}
-function loop(t){if(!game||game.over)return;let dt=Math.min(.035,(t-game.last)/1000||.016);game.last=t;const w=game.w,h=game.h;ctx.clearRect(0,0,w,h);if(current==='dodge')drawDodge(dt);if(current==='space')drawSpace(dt);if(current==='hoops')drawHoops(dt);if(current==='fruit')drawFruit(dt);if(current==='memory')drawMemory(dt,t);if(current==='maze')drawMaze(dt);if(current==='runner')drawRunner(dt);if(current==='bubbles')drawBubbles(dt);if(current==='connect')drawConnect(dt);if(current==='bricks')drawBricks(dt);if(game&&!game.over)raf=requestAnimationFrame(loop)}
+function loop(t){if(!game||game.over)return;let dt=Math.min(.035,(t-game.last)/1000||.016);game.last=t;const w=game.w,h=game.h;ctx.clearRect(0,0,w,h);if(current==='dodge')drawDodge(dt);if(current==='space')drawSpace(dt);if(current==='hoops')drawHoops(dt);if(current==='fruit')drawFruit(dt);if(current==='memory')drawMemory(dt,t);if(current==='maze')drawMaze(dt);if(current==='runner')drawRunner(dt);if(current==='bubbles')drawBubbles(dt);if(current==='connect')drawConnect(dt);if(current==='bricks')drawBricks(dt);if(current==='glider')drawGlider(dt);if(current==='golf')drawGolf(dt);if(current==='color')drawColorCatch(dt);if(current==='quiz')drawQuiz(dt,t);if(game&&!game.over)raf=requestAnimationFrame(loop)}
 function bg(){let g=ctx.createLinearGradient(0,0,0,game.h);g.addColorStop(0,'#101d32');g.addColorStop(1,'#070c17');ctx.fillStyle=g;ctx.fillRect(0,0,game.w,game.h);ctx.strokeStyle='#9bd8ff12';for(let x=0;x<game.w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,game.h);ctx.stroke()}for(let y=0;y<game.h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(game.w,y);ctx.stroke()}}
 function drawDodge(dt){let g=game,w=g.w,h=g.h;bg();g.score+=dt*10;g.spawn+=dt;g.speed=210+g.score*1.2;if(g.spawn>.52){g.spawn=0;g.blocks.push({x:20+Math.random()*(w-60),y:-35,size:18+Math.random()*24,v:g.speed*(.8+Math.random()*.5)})}g.x+=((keys.arrowright||keys.d)?1:0)*280*dt;g.x-=((keys.arrowleft||keys.a)?1:0)*280*dt;g.x=Math.max(18,Math.min(w-18,g.x));g.blocks.forEach(b=>b.y+=b.v*dt);g.blocks=g.blocks.filter(b=>b.y<h+50);g.blocks.forEach(b=>{ctx.fillStyle='#ff5e9b';ctx.shadowColor='#ff5e9b';ctx.shadowBlur=18;ctx.fillRect(b.x,b.y,b.size,b.size);ctx.shadowBlur=0;if(Math.abs(b.x+ b.size/2-g.x)<24&&Math.abs(b.y+b.size/2-g.y)<24)endGame('WIPEOUT')});ctx.fillStyle='#c5f36a';ctx.shadowColor='#c5f36a';ctx.shadowBlur=20;ctx.beginPath();ctx.moveTo(g.x,g.y-20);ctx.lineTo(g.x-15,g.y+14);ctx.lineTo(g.x+15,g.y+14);ctx.closePath();ctx.fill();ctx.shadowBlur=0;text('SCORE '+Math.floor(g.score),18,28,14,'#c5f36a');text('BEST '+best('dodge',0),w-18,28,12,'#9aabc2','right')}
 function drawSpace(dt){let g=game,w=g.w,h=g.h;bg();g.x+=((keys.arrowright||keys.d)?1:0)*300*dt;g.x-=((keys.arrowleft||keys.a)?1:0)*300*dt;g.x=Math.max(18,Math.min(w-18,g.x));g.spawn+=dt;if(g.spawn>1.0){g.spawn=0;for(let i=0;i<Math.min(5,2+g.wave);i++)g.enemies.push({x:25+Math.random()*(w-50),y:-25-Math.random()*80,v:60+g.wave*8})}if((keys[' ']||g.touchFire)&&(!g.cool||g.cool<=0)){g.shots.push({x:g.x,y:h-70});g.cool=.22}g.cool=(g.cool||0)-dt;g.shots.forEach(s=>s.y-=470*dt);g.enemies.forEach(e=>e.y+=e.v*dt);g.shots=g.shots.filter(s=>s.y>-10);g.enemies=g.enemies.filter(e=>{if(e.y>h-35){g.lives--;if(g.lives<=0)endGame('SHIP LOST');return false}let hit=g.shots.findIndex(s=>Math.hypot(s.x-e.x,s.y-e.y)<20);if(hit>=0){g.shots.splice(hit,1);g.score+=100;return false}return true});if(g.score>=g.wave*600)g.wave++;ctx.fillStyle='#65dff2';ctx.shadowColor='#65dff2';ctx.shadowBlur=16;ctx.beginPath();ctx.moveTo(g.x,h-78);ctx.lineTo(g.x-17,h-45);ctx.lineTo(g.x+17,h-45);ctx.fill();ctx.shadowBlur=0;g.shots.forEach(s=>{ctx.fillStyle='#c5f36a';ctx.fillRect(s.x-2,s.y-9,4,14)});g.enemies.forEach(e=>{ctx.fillStyle='#ff6db3';ctx.shadowColor='#ff6db3';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(e.x,e.y,11,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0});text('SCORE '+g.score,18,28,14,'#c5f36a');text('LIVES '+g.lives+'   WAVE '+g.wave,w-18,28,12,'#9aabc2','right')}
@@ -164,15 +193,22 @@ canvas.addEventListener('pointerdown',e=>{
   if(!game||(e.pointerType==='mouse'&&e.button!==0))return;
   const p=gamePoint(e);
   if(current==='runner'){e.preventDefault();jumpRunner();return}
+  if(current==='glider'){e.preventDefault();flapGlider();return}
+  if(current==='golf'){e.preventDefault();beginGolfAim(p,e);return}
+  if(current==='color'){e.preventDefault();selectColorPad(p);return}
+  if(current==='quiz'){e.preventDefault();chooseQuizAnswer(p);return}
   if(current==='bubbles'){e.preventDefault();popBubble(p);return}
   if(current==='connect'){e.preventDefault();dropCounter(p);return}
   if(current==='bricks'){e.preventDefault();brickPointerId=e.pointerId;game.paddleX=p.x;try{canvas.setPointerCapture(e.pointerId)}catch{}}
 });
 canvas.addEventListener('pointermove',e=>{
+  if(current==='golf'&&game&&game.aim&&game.aim.pointerId===e.pointerId){const p=gamePoint(e);game.aim.x=p.x;game.aim.y=p.y;return}
   if(current!=='bricks'||!game||brickPointerId!==e.pointerId)return;
   const p=gamePoint(e);game.paddleX=Math.max(game.paddleW/2,Math.min(game.w-game.paddleW/2,p.x));
 });
 function releaseBrickPointer(e){if(brickPointerId===null||(e&&e.pointerId!==undefined&&brickPointerId!==e.pointerId))return;brickPointerId=null}
+canvas.addEventListener('pointerup',e=>{if(current==='golf'&&game&&game.aim&&game.aim.pointerId===e.pointerId){finishGolfAim(gamePoint(e));e.preventDefault()}});
+canvas.addEventListener('pointercancel',e=>{if(current==='golf'&&game&&game.aim&&game.aim.pointerId===e.pointerId)game.aim=null});
 canvas.addEventListener('pointerup',releaseBrickPointer);canvas.addEventListener('pointercancel',releaseBrickPointer);
 
 let mazeTouchStart=null;
@@ -350,6 +386,90 @@ function drawBricks(dt){
   const colors=['#ff6d9b','#ffb86b','#ffe17a','#65dff2','#9b91ff'];
   g.bricks.forEach(br=>{if(!br.alive)return;ctx.fillStyle=colors[br.row];ctx.beginPath();ctx.roundRect(br.x,br.y,br.w,br.h,5);ctx.fill();ctx.strokeStyle='#ffffff66';ctx.stroke()});
   text('SCORE '+g.score,18,28,14,'#c5f36a');text('LIVES '+g.lives,w-18,28,12,'#aabbd0','right');
+}
+
+function flapGlider(){if(!game||current!=='glider'||game.over)return;game.vy=-390}
+function drawGlider(dt){
+ const g=game,w=g.w,h=g.h;bg();g.spawn+=dt;g.score+=dt*4;const gapH=Math.max(142,Math.min(190,h*.28));
+ if(g.spawn>1.38){g.spawn=0;const gap=100+Math.random()*Math.max(1,h-250);g.gates.push({x:w+35,gap,gapH,passed:false})}
+ g.vy+=930*dt;g.y+=g.vy*dt;
+ g.gates.forEach(p=>p.x-=235*dt);g.gates=g.gates.filter(p=>p.x>-58);
+ g.gates.forEach(p=>{if(!p.passed&&p.x+48<g.x){p.passed=true;g.score+=25;g.passed++}
+   if(g.x+17>p.x&&g.x-17<p.x+48&&(g.y<p.gap-p.gapH/2||g.y>p.gap+p.gapH/2))endGame('GATE MISSED!')});
+ if(g.y<18||g.y>h-18)endGame('FLIGHT OVER!');
+ g.gates.forEach(p=>{ctx.fillStyle='#55d6b0';ctx.shadowColor='#55d6b0';ctx.shadowBlur=14;ctx.fillRect(p.x,0,48,Math.max(0,p.gap-p.gapH/2));ctx.fillRect(p.x,p.gap+p.gapH/2,48,h-(p.gap+p.gapH/2));ctx.shadowBlur=0;ctx.fillStyle='#d8ffef';ctx.fillRect(p.x-4,p.gap-p.gapH/2-8,56,8);ctx.fillRect(p.x-4,p.gap+p.gapH/2,56,8)});
+ ctx.save();ctx.translate(g.x,g.y);ctx.rotate(Math.max(-.45,Math.min(.55,g.vy/520)));ctx.fillStyle='#ffd36e';ctx.shadowColor='#ffc45e';ctx.shadowBlur=18;ctx.beginPath();ctx.ellipse(0,0,22,13,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#e8f8ff';ctx.beginPath();ctx.moveTo(-4,2);ctx.lineTo(-22,14);ctx.lineTo(7,9);ctx.closePath();ctx.fill();ctx.fillStyle='#142337';ctx.beginPath();ctx.arc(9,-3,2.7,0,Math.PI*2);ctx.fill();ctx.restore();
+ text('GATES '+g.passed,18,29,14,'#c5f36a');text('TAP TO FLY',w-18,29,11,'#aabbd0','right');
+}
+function createGolfGame(w,h){
+ return{ball:{x:w*.17,y:h*.72,vx:0,vy:0,r:11},cup:{x:w*.82,y:h*.38,r:19},aim:null,strokes:0,holes:0,score:0,settle:0,obstacles:[{x:w*.45,y:h*.53,w:15,h:h*.18},{x:w*.63,y:h*.23,w:14,h:h*.16}]};
+}
+function beginGolfAim(p,e){const g=game;if(!g||current!=='golf'||g.over||g.aim||Math.hypot(p.x-g.ball.x,p.y-g.ball.y)>Math.max(52,g.ball.r*4))return;g.aim={x:p.x,y:p.y,pointerId:e.pointerId}}
+function finishGolfAim(p){
+ const g=game;if(!g||!g.aim)return;const b=g.ball,dx=b.x-p.x,dy=b.y-p.y;const power=Math.min(600,Math.hypot(dx,dy)*3.2);if(power>24){const len=Math.hypot(dx,dy)||1;b.vx=dx/len*power;b.vy=dy/len*power;g.strokes++;}g.aim=null;
+}
+function drawGolf(dt){
+ const g=game,w=g.w,h=g.h;bg();const left=24,right=w-24,top=78,bottom=h-36;
+ ctx.fillStyle='#275d43';ctx.beginPath();ctx.roundRect(left,top,w-48,h-114,24);ctx.fill();
+ ctx.strokeStyle='#8fd3a0';ctx.lineWidth=3;ctx.strokeRect(left+8,top+8,w-64,h-130);
+ g.obstacles.forEach(o=>{ctx.fillStyle='#b7c7d2';ctx.shadowColor='#89a5bb';ctx.shadowBlur=8;ctx.beginPath();ctx.roundRect(o.x,o.y,o.w,o.h,7);ctx.fill();ctx.shadowBlur=0});
+ ctx.fillStyle='#132b22';ctx.beginPath();ctx.arc(g.cup.x,g.cup.y,g.cup.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e7f5ff';ctx.fillRect(g.cup.x+7,g.cup.y-45,3,45);ctx.fillStyle='#ff6d9b';ctx.beginPath();ctx.moveTo(g.cup.x+10,g.cup.y-44);ctx.lineTo(g.cup.x+38,g.cup.y-34);ctx.lineTo(g.cup.x+10,g.cup.y-24);ctx.fill();
+ const b=g.ball;
+ if(!g.aim&&(Math.abs(b.vx)+Math.abs(b.vy)>2)){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=Math.pow(.984,dt*60);b.vy*=Math.pow(.984,dt*60);
+  if(b.x<left+12||b.x>right-12)b.vx*=-.72;if(b.y<top+12||b.y>bottom-12)b.vy*=-.72;
+  g.obstacles.forEach(o=>{if(b.x+b.r>o.x&&b.x-b.r<o.x+o.w&&b.y+b.r>o.y&&b.y-b.r<o.y+o.h){b.vx*=-.75;b.vy*=-.75}});
+  if(Math.hypot(b.x-g.cup.x,b.y-g.cup.y)<g.cup.r+4&&Math.hypot(b.vx,b.vy)<310){
+   g.holes++;g.score+=Math.max(80,500-g.strokes*35);if(g.holes>=3){endGame('TOUR COMPLETE!');return}
+   const positions=[[.17,.72,.82,.38],[.22,.3,.77,.72],[.15,.52,.84,.28]][g.holes];b.x=w*positions[0];b.y=h*positions[1];b.vx=b.vy=0;g.cup.x=w*positions[2];g.cup.y=h*positions[3];g.obstacles=[{x:w*.45,y:h*.46,w:15,h:h*.17},{x:w*.62,y:h*.22,w:14,h:h*.14}];
+  }
+  if(b.x<left+11||b.x>right-11||b.y<top+11||b.y>bottom-11){b.x=Math.max(left+12,Math.min(right-12,b.x));b.y=Math.max(top+12,Math.min(bottom-12,b.y))}
+ }
+ ctx.fillStyle='#f5f8fa';ctx.shadowColor='#b5e5ff';ctx.shadowBlur=13;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ if(g.aim){ctx.strokeStyle='#c5f36a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x+(b.x-g.aim.x)*.48,b.y+(b.y-g.aim.y)*.48);ctx.stroke();ctx.fillStyle='#c5f36a';ctx.beginPath();ctx.arc(g.aim.x,g.aim.y,7,0,Math.PI*2);ctx.fill()}
+ text('HOLE '+(g.holes+1)+'/3',18,29,14,'#c5f36a');text('STROKES '+g.strokes,w-18,29,13,'#fff','right');text('DRAG BACK FROM THE BALL',w/2,h-12,10,'#e0f5e7','center');
+}
+function drawColorCatch(dt){
+ const g=game,w=g.w,h=g.h;bg();g.remaining-=dt;g.spawn+=dt;
+ if(g.remaining<=0){g.remaining=0;endGame('COLOR CHAMPION!');return}
+ if(g.spawn>.82){g.spawn=0;g.serial++;g.orbs.push({x:34+Math.random()*(w-68),y:-24,r:18+Math.random()*5,color:Math.floor(Math.random()*3),speed:110+Math.random()*65})}
+ const palette=['#ff718b','#65dff2','#c5f36a'];
+ g.orbs.forEach(o=>{o.y+=o.speed*dt;if(o.y+o.r>=h-92){if(o.color===g.selected)g.score+=25;else g.lives--;o.done=true}});
+ g.orbs=g.orbs.filter(o=>!o.done&&o.y<h+30);
+ if(g.lives<=0){endGame('COLOR MIX-UP!');return}
+ g.orbs.forEach(o=>{ctx.fillStyle=palette[o.color];ctx.shadowColor=palette[o.color];ctx.shadowBlur=18;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#ffffffaa';ctx.lineWidth=2;ctx.stroke()});
+ const padY=h-76,padW=Math.min(104,(w-46)/3),gap=10,start=(w-(padW*3+gap*2))/2;
+ palette.forEach((col,i)=>{ctx.fillStyle=col;ctx.globalAlpha=g.selected===i?1:.48;ctx.beginPath();ctx.roundRect(start+i*(padW+gap),padY,padW,52,14);ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=g.selected===i?'#ffffff':'#ffffff55';ctx.lineWidth=g.selected===i?4:1;ctx.stroke();text(String(i+1),start+i*(padW+gap)+padW/2,padY+33,18,'#101b2a','center')});
+ text('SCORE '+g.score,18,29,14,'#c5f36a');text('LIVES '+g.lives,w/2,29,12,'#fff','center');text(Math.ceil(g.remaining)+'s',w-18,29,14,'#fff','right');
+}
+const quizBank=[
+ ['Which planet is known as the Red Planet?',['Venus','Mars','Jupiter','Mercury'],1],
+ ['How many sides does a hexagon have?',['Five','Six','Seven','Eight'],1],
+ ['Which ocean is the largest?',['Atlantic','Indian','Pacific','Arctic'],2],
+ ['What do bees collect from flowers?',['Nectar','Pebbles','Leaves','Sand'],0],
+ ['Which animal is the tallest?',['Elephant','Giraffe','Horse','Camel'],1],
+ ['How many minutes are in one hour?',['30','45','60','90'],2],
+ ['Which instrument has black and white keys?',['Violin','Flute','Piano','Drum'],2],
+ ['What is frozen water called?',['Steam','Ice','Rain','Fog'],1],
+ ['Which shape has three sides?',['Square','Circle','Triangle','Oval'],2],
+ ['Which star is closest to Earth?',['Sirius','The Sun','Polaris','Vega'],1]
+];
+function quizQuestions(){return quizBank.map(q=>({q:q[0],answers:q[1],correct:q[2]}))}
+function chooseQuizIndex(index){
+ const g=game;if(!g||current!=='quiz'||g.over||g.answered||index<0||index>3)return;
+ g.answered=true;const good=index===g.questions[g.index].correct;if(good)g.score+=100;g.feedback=good?'CORRECT!':'NOT QUITE';g.nextAt=performance.now()+900;
+}
+function chooseQuizAnswer(p){const g=game;if(!g||current!=='quiz'||!g.answerRects)return;const idx=g.answerRects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);if(idx>=0)chooseQuizIndex(idx)}
+function drawQuiz(dt,now){
+ const g=game,w=g.w,h=g.h;bg();
+ if(g.answered&&now>=g.nextAt){g.index++;g.answered=false;g.feedback='';if(g.index>=g.questions.length){endGame('QUIZ COMPLETE!');return}}
+ const q=g.questions[g.index];const panelW=Math.min(w-32,650),x=(w-panelW)/2,top=94;
+ text('QUESTION '+(g.index+1)+' / '+g.questions.length,w/2,30,14,'#c5f36a','center');text('SCORE '+g.score,w/2,54,11,'#aabbd0','center');
+ ctx.fillStyle='#172a41';ctx.beginPath();ctx.roundRect(x,top,panelW,95,18);ctx.fill();
+ ctx.fillStyle='#f3f7ff';ctx.font='700 '+Math.max(15,Math.min(22,w*.027))+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(q.q,w/2,top+47,panelW-36);ctx.textBaseline='alphabetic';
+ const gap=12,rectW=(panelW-gap)/2,rectH=Math.min(70,(h-255)/2),startY=top+115;
+ g.answerRects=[];
+ q.answers.forEach((ans,i)=>{const col=i%2,row=Math.floor(i/2),r={x:x+col*(rectW+gap),y:startY+row*(rectH+gap),w:rectW,h:rectH};g.answerRects.push(r);ctx.fillStyle=g.answered&&i===q.correct?'#315d4c':'#213953';ctx.beginPath();ctx.roundRect(r.x,r.y,r.w,r.h,13);ctx.fill();ctx.strokeStyle='#7897b5';ctx.lineWidth=1.5;ctx.stroke();text((i+1)+'. '+ans,r.x+r.w/2,r.y+r.h/2+5,Math.max(13,Math.min(18,w*.022)),'#f4f7ff','center')});
+ if(g.feedback)text(g.feedback,w/2,h-20,14,g.feedback==='CORRECT!'?'#c5f36a':'#ffd27a','center');
 }
 
 </script></body></html>
