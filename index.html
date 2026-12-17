@@ -160,6 +160,9 @@ body.shootout-mode #shootoutExit{display:block}
 body.shootout-mode .player-shot-buttons{top:38px;gap:8px}
 body.shootout-mode .player-shot-buttons button{min-height:40px;padding:8px 13px;font-size:10px}
 @media(orientation:landscape) and (max-height:600px){body.shootout-mode .player-shot-buttons{top:30px}body.shootout-mode .player-shot-buttons button{min-height:30px;padding:5px 9px;font-size:8px}}
+</style><style id="ipad-safe-area-optimizations">
+html{min-height:100%;-webkit-text-size-adjust:100%}body{min-height:100vh;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}#shootoutExit{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}#stadiumAudioToggle{bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (pointer:coarse) and (min-width:700px) and (max-width:1100px){#shootoutExit{min-height:44px;padding:10px 16px;font-size:12px}#stadiumAudioToggle{min-height:44px;padding:10px 14px;font-size:12px}}
 </style></head><body>
 <button id="shootoutExit" type="button" aria-label="Exit penalty shootout">← EXIT SHOOTOUT</button>
 <div class="shell"><header><div class="brand"><div class="brandIcon">✳</div><div>FIELD NOTES<small>ARCADE FOOTBALL / 01</small></div></div><div class="topright"><span class="live"><i class="dot"></i> STADIUM LIGHTS ON</span><span>EST. 90+4'</span><button class="admin-open" id="adminOpen" type="button">ADMIN</button></div></header>
