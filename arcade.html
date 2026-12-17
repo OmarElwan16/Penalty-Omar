@@ -72,7 +72,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gameca
 @media(max-width:699px){.wrap{padding:12px}#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.card{min-height:140px;border-radius:13px}.card .art{height:68px;font-size:36px}.meta{padding:8px}.meta b{font-size:12px}.meta span{font-size:10px;line-height:1.3}.stage{height:62dvh;min-height:340px}.playhead{gap:8px;padding:10px}.back{min-height:44px;padding:9px 12px}}
 @media(max-height:520px) and (orientation:landscape){.wrap{padding:7px 12px}.hero{padding:6px 0}.hero h1{font-size:29px}.grid{margin:8px 0}#cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.card{min-height:106px}.card .art{height:48px;font-size:28px}.meta{padding:4px 6px}.meta b{font-size:10px}.meta span{font-size:9px}.stage{height:calc(100dvh - 140px);min-height:185px}}
 @media(prefers-reduced-motion:reduce){.card,.card .art{transition:none}.card:hover{transform:none}}
-</style></head><body><main class="wrap"><header class="top"><div class="brand"><div class="mark">✦</div><div>ZANZONI<small>ARCADE LAB</small></div></div><div class="private">● 57 GAMES · PLAY NOW</div></header><section class="hero"><div class="eyebrow">PLAY SOMETHING NEW</div><h1>Pick your next<br>high score.</h1><p>Choose from 57 arcade games. Play on iPad, tablet, phone, or computer.</p></section>
+</style></head><body><main class="wrap"><header class="top"><div class="brand"><div class="mark">✦</div><div>ZANZONI<small>ARCADE LAB</small></div></div><div class="private">● 67 GAMES · PLAY NOW</div></header><section class="hero"><div class="eyebrow">PLAY SOMETHING NEW</div><h1>Pick your next<br>high score.</h1><p>Choose from 67 arcade games. Play on iPad, tablet, phone, or computer.</p></section>
 <div class="eyebrow" id="new-games-label">NEW GAMES — PLAY THESE FIRST</div><section class="grid" id="cards" aria-label="All sixteen arcade games"><button class="card active" data-game="football"><span class="tag">ORIGINAL</span><div class="art">⚽</div><div class="meta"><b>Penalty Omar</b><span>3D football • aim & curve</span></div></button>
 
 <button class="card" data-game="golf"><span class="tag">NEW</span><div class="art">⛳</div><div class="meta"><b>Mini Golf Tour</b><span>Drag to putt • complete three holes</span></div></button>
@@ -129,13 +129,22 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gameca
 <button class="card" data-game="meteorhop"><span class="tag">NEW</span><div class="art">☄️</div><div class="meta"><b>Meteor Hop</b><span>Switch lanes to avoid meteors and collect energy.</span></div></button>
 <button class="card" data-game="wordbuilder"><span class="tag">NEW</span><div class="art">🔤</div><div class="meta"><b>Word Builder</b><span>Build the target word by choosing the right letters.</span></div></button>
 <button class="card" data-game="crystalmines"><span class="tag">NEW</span><div class="art">💎</div><div class="meta"><b>Crystal Mines</b><span>Find five crystals before your digging turns run out.</span></div></button>
-<button class="card" data-game="rhythmrail"><span class="tag">NEW</span><div class="art">🎼</div><div class="meta"><b>Rhythm Rail</b><span>Tap when the moving pulse reaches the bright zone.</span></div></button></section>
+<button class="card" data-game="rhythmrail"><span class="tag">NEW</span><div class="art">🎼</div><div class="meta"><b>Rhythm Rail</b><span>Tap when the moving pulse reaches the bright zone.</span></div></button><button class="card" data-game="numberdash"><span class="tag">NEW</span><div class="art">🔢</div><div class="meta"><b>Number Dash</b><span>Tap numbers in order from 1 to 16.</span></div></button>
+<button class="card" data-game="sumduel"><span class="tag">NEW</span><div class="art">➕</div><div class="meta"><b>Sum Duel</b><span>Find pairs of tiles that add up to the target.</span></div></button>
+<button class="card" data-game="shapesort"><span class="tag">NEW</span><div class="art">🔺</div><div class="meta"><b>Shape Sort</b><span>Tap every shape that matches the target.</span></div></button>
+<button class="card" data-game="orbitdots"><span class="tag">NEW</span><div class="art">🪐</div><div class="meta"><b>Orbit Dots</b><span>Collect glowing dots in ascending number order.</span></div></button>
+<button class="card" data-game="reflexgate"><span class="tag">NEW</span><div class="art">🎯</div><div class="meta"><b>Reflex Gate</b><span>Tap the moving target while it crosses the center zone.</span></div></button>
+<button class="card" data-game="tiletwist"><span class="tag">NEW</span><div class="art">🧩</div><div class="meta"><b>Tile Twist</b><span>Slide numbered tiles into the correct order.</span></div></button>
+<button class="card" data-game="colormix"><span class="tag">NEW</span><div class="art">🎨</div><div class="meta"><b>Color Mix</b><span>Tap the color requested by the changing signal.</span></div></button>
+<button class="card" data-game="symbolpairs"><span class="tag">NEW</span><div class="art">🃏</div><div class="meta"><b>Symbol Pairs</b><span>Find matching symbol pairs with as few turns as possible.</span></div></button>
+<button class="card" data-game="coincascade"><span class="tag">NEW</span><div class="art">🪙</div><div class="meta"><b>Coin Cascade</b><span>Catch falling coins and avoid the decoys.</span></div></button>
+<button class="card" data-game="pathpulse"><span class="tag">NEW</span><div class="art">🟩</div><div class="meta"><b>Path Pulse</b><span>Trace a continuous path through the glowing checkpoints.</span></div></button></section>
 <section class="playarea"><div class="playhead"><div><strong id="gameTitle">PENALTY OMAR</strong><br><span id="gameSub">Original 3D football game</span></div><button class="back" id="menuBtn">← GAME SELECT</button></div><div class="stage" id="stage"><iframe id="footballFrame" title="Penalty Omar game"></iframe><iframe id="raceFrame" title="Turbo Circuit 3D racing game" class="hidden"></iframe><canvas id="gameCanvas" class="gamecanvas hidden"></canvas><div id="mazePad" class="maze-pad" aria-label="Maze movement controls">
   <button class="up" data-dir="up" aria-label="Move up">↑</button>
   <button class="left" data-dir="left" aria-label="Move left">←</button>
   <button class="down" data-dir="down" aria-label="Move down">↓</button>
   <button class="right" data-dir="right" aria-label="Move right">→</button>
-</div><div class="overlay hidden" id="overlay"><div class="dialog"><h2 id="overlayTitle">Ready?</h2><p id="overlayText">Press start when you're ready.</p><button class="primary" id="startBtn">START GAME</button></div></div></div><div class="hint" id="hint">Tap the ball to shoot. Drag or move during flight to steer your shot.</div></section><footer class="footer">ZANZONI ARCADE • All 47 games in one place • Best scores stay on this device.</footer></main>
+</div><div class="overlay hidden" id="overlay"><div class="dialog"><h2 id="overlayTitle">Ready?</h2><p id="overlayText">Press start when you're ready.</p><button class="primary" id="startBtn">START GAME</button></div></div></div><div class="hint" id="hint">Tap the ball to shoot. Drag or move during flight to steer your shot.</div></section><footer class="footer">ZANZONI ARCADE • All 67 games in one place • Best scores stay on this device.</footer></main>
 <script>
 const frame=document.getElementById('footballFrame'),raceFrame=document.getElementById('raceFrame'),canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d'),overlay=document.getElementById('overlay'),title=document.getElementById('gameTitle'),sub=document.getElementById('gameSub'),hint=document.getElementById('hint'),cards=document.getElementById('cards'),playarea=document.querySelector('.playarea');
 const titles={football:['PENALTY OMAR','Original 3D football game','Tap the ball to shoot. Drag during flight to steer; the touch target is larger on phones and tablets.'],dodge:['NEON DODGE','Reflex challenge','Touch and drag left or right to move. Keyboard: ← → or A / D. Avoid the falling blocks.'],space:['STAR PATROL','Arcade space shooter','Touch and drag anywhere to steer; keep holding to fire. Keyboard: ← → / A / D + SPACE.'],hoops:['HOOP RUSH','One-touch basketball','Drag back from the ball, then release to launch. Works with touch or mouse. Score in 45 seconds.'],
@@ -148,7 +157,7 @@ connect:['CONNECT FOUR','Two-player strategy game','Take turns dropping red and 
 bricks:['BRICK BREAKER','Classic paddle arcade','Move the paddle with your finger, mouse, or ← → keys. Keep the ball in play and clear every brick.'],
 glider:['SKY GLIDER','A one-touch flying adventure','Tap the screen or press Space / ↑ to flap. Fly through the open gaps without touching the gates.'],
 golf:['MINI GOLF TOUR','A relaxing putting challenge','Drag back from the ball, then release to putt. Complete three little courses in as few strokes as you can.'],
-color:['COLOR CATCH','A fast color-matching challenge','Tap one of the three color pads at the bottom to match the falling orb. Keyboard: 1, 2, or 3.']};
+color:['COLOR CATCH','A fast color-matching challenge','Tap one of the three color pads at the bottom to match the falling orb. Keyboard: 1, 2, or 3.'],numberdash:['NUMBER DASH','Arcade challenge','Tap numbers in order from 1 to 16.'],sumduel:['SUM DUEL','Arcade challenge','Find pairs of tiles that add up to the target.'],shapesort:['SHAPE SORT','Arcade challenge','Tap every shape that matches the target.'],orbitdots:['ORBIT DOTS','Arcade challenge','Collect glowing dots in ascending number order.'],reflexgate:['REFLEX GATE','Arcade challenge','Tap the moving target while it crosses the center zone.'],tiletwist:['TILE TWIST','Arcade challenge','Slide numbered tiles into the correct order.'],colormix:['COLOR MIX','Arcade challenge','Tap the color requested by the changing signal.'],symbolpairs:['SYMBOL PAIRS','Arcade challenge','Find matching symbol pairs with as few turns as possible.'],coincascade:['COIN CASCADE','Arcade challenge','Catch falling coins and avoid the decoys.'],pathpulse:['PATH PULSE','Arcade challenge','Trace a continuous path through the glowing checkpoints.']};
 let current='football',raf=0,game=null,keys={};
 function decodeFootball(){frame.src='https://omarelwan16.github.io/Penalty-Omar/index.html'}decodeFootball();
 function showOverlay(h,p,b='START GAME'){document.getElementById('overlayTitle').textContent=h;document.getElementById('overlayText').textContent=p;document.getElementById('startBtn').textContent=b;overlay.classList.remove('hidden')}
@@ -524,7 +533,7 @@ function drawColorCatch(dt){
 }
 const expandedGameIds=new Set(["snake","pong","tictactoe","whack","simon","merge2048","mines","wordmix","mathdash","typeflash","reaction","catchstars","towerstack","fishing","parking","lightsout","sliding","higherlower","darts","bowling","targettap","rhythm","balance","oddone","numberhunt","treasure","paperplane","pinball","basketcatch","goalrush","wordsearch","shapematch"]);
 
-const newGameIds=new Set(["starcatcher","orbitescape","towerdrop","pathfinder","bubblelab","colorconductor","meteorhop","wordbuilder","crystalmines","rhythmrail"]);
+const newGameIds=new Set(["starcatcher","orbitescape","towerdrop","pathfinder","bubblelab","colorconductor","meteorhop","wordbuilder","crystalmines","rhythmrail","numberdash","sumduel","shapesort","orbitdots","reflexgate","tiletwist","colormix","symbolpairs","coincascade","pathpulse"]);
 function initNewGame(id,w,h){
  const g=game;
  if(id==='starcatcher')Object.assign(g,{x:w/2,stars:[],spawn:0,time:45,lives:3});
@@ -537,9 +546,54 @@ function initNewGame(id,w,h){
  if(id==='wordbuilder'){const words=['PLANET','GARDEN','ROCKET','PUZZLE','CASTLE','ORANGE','FRIEND','MARKET'];g.word=words[Math.floor(Math.random()*words.length)];g.letters=g.word.split('').sort(()=>Math.random()-.5);g.chosen=[];g.score=0;g.round=1}
  if(id==='crystalmines'){const cells=Array(25).fill(false);let k=0;while(k<5){const i=Math.floor(Math.random()*25);if(!cells[i]){cells[i]=true;k++}}Object.assign(g,{cells,opened:Array(25).fill(false),turns:12,found:0,rects:[]})}
  if(id==='rhythmrail')Object.assign(g,{phase:0,time:30,score:0,hits:0,lastTap:0});
+
+ if(id==='numberdash'){g.tiles=Array.from({length:16},(_,i)=>i+1).sort(()=>Math.random()-.5);g.next=1;g.rects=[];g.time=35;g.score=0}
+ if(id==='sumduel'){g.tiles=Array.from({length:12},()=>1+Math.floor(Math.random()*9));g.target=10;g.picked=[];g.rects=[];g.score=0;g.time=40}
+ if(id==='shapesort'){g.shapes=Array.from({length:16},()=>Math.floor(Math.random()*4));g.target=Math.floor(Math.random()*4);g.rects=[];g.score=0;g.time=30}
+ if(id==='orbitdots'){g.dots=Array.from({length:12},(_,i)=>i+1).sort(()=>Math.random()-.5);g.next=1;g.rects=[];g.score=0;g.time=35}
+ if(id==='reflexgate'){g.phase=0;g.dir=1;g.hits=0;g.time=30;g.targetX=w*.5}
+ if(id==='tiletwist'){g.tiles=[1,2,3,4,5,6,7,8,0];for(let q=0;q<70;q++){const z=g.tiles.indexOf(0),opts=[z-3,z+3,...(z%3?[z-1]:[]),...(z%3<2?[z+1]:[])].filter(n=>n>=0&&n<9&&Math.abs(n%3-z%3)+Math.abs(Math.floor(n/3)-Math.floor(z/3))===1),n=opts[Math.floor(Math.random()*opts.length)];[g.tiles[z],g.tiles[n]]=[g.tiles[n],g.tiles[z]]}g.rects=[];g.moves=0}
+ if(id==='colormix'){g.colors=['#ff6688','#65dff2','#c5f36a','#c69cff'];g.target=Math.floor(Math.random()*4);g.score=0;g.time=35;g.rects=[]}
+ if(id==='symbolpairs'){g.symbols=['★','◆','●','▲','✿','☀','☾','⬟'];g.cards=[...g.symbols,...g.symbols].sort(()=>Math.random()-.5);g.open=[];g.matched=[];g.rects=[];g.moves=0}
+ if(id==='coincascade'){g.coins=[];g.spawn=0;g.basket=w/2;g.time=35;g.score=0;g.lives=3}
+ if(id==='pathpulse'){g.path=[0];g.goal=15;g.blocked=new Set([2,5,8,10,13]);g.rects=[];g.moves=0}
 }
 function newGameDraw(dt,now){
  const g=game,w=g.w,h=g.h;
+
+ if(current==='numberdash'||current==='sumduel'||current==='shapesort'||current==='orbitdots'||current==='colormix'||current==='symbolpairs'||current==='pathpulse'||current==='tiletwist'){
+  if(g.time!==undefined){g.time-=dt;if(g.time<=0){endGame('TIME UP · '+(g.score||g.moves||0));return}}
+  const isGrid=current!=='sumduel'&&current!=='colormix',cols=current==='sumduel'?4:current==='colormix'?2:4,rows=current==='sumduel'?3:current==='colormix'?2:4,z=expandedGrid(cols,rows,66,82,35);
+  g.rects=[];
+  let heading='',subline='';
+  if(current==='numberdash'){heading='NUMBER DASH';subline='FIND '+g.next+'/16 · '+Math.ceil(g.time)+'s'}
+  if(current==='sumduel'){heading='SUM DUEL';subline='PICK TWO TILES THAT TOTAL '+g.target+' · '+g.score+' PTS'}
+  if(current==='shapesort'){heading='SHAPE SORT';subline='TAP ALL '+['CIRCLES','TRIANGLES','SQUARES','DIAMONDS'][g.target]+' · '+g.score+' PTS'}
+  if(current==='orbitdots'){heading='ORBIT DOTS';subline='COLLECT '+g.next+'/12 IN ORDER'}
+  if(current==='colormix'){heading='COLOR MIX';subline='TAP THE SIGNAL COLOR · '+g.score+' PTS'}
+  if(current==='symbolpairs'){heading='SYMBOL PAIRS';subline='MATCH THE SYMBOLS · '+g.matched.length+'/16'}
+  if(current==='pathpulse'){heading='PATH PULSE';subline='TRACE FROM START TO FINISH · '+g.moves+' MOVES'}
+  if(current==='tiletwist'){heading='TILE TWIST';subline='SLIDE TILES INTO ORDER · '+g.moves+' MOVES'}
+  expandedPanel(heading,subline);
+  const arr=current==='numberdash'?g.tiles:current==='sumduel'?g.tiles:current==='shapesort'?g.shapes:current==='orbitdots'?g.dots:current==='colormix'?[0,1,2,3]:current==='symbolpairs'?g.cards:current==='pathpulse'?Array.from({length:16},(_,i)=>i):g.tiles;
+  const count=arr.length,cc=cols,rr=rows;
+  arr.forEach((v,i)=>{const r={x:z.x+(i%cc)*(z.cell+z.gap),y:z.y+Math.floor(i/cc)*(z.cell+z.gap),w:z.cell,h:z.cell};g.rects.push(r);let fill='#29445e',label=v;
+   if(current==='numberdash'){fill=v<g.next?'#294b3d':'#31516a';label=v}
+   if(current==='sumduel'){fill=g.picked.includes(i)?'#8b6c38':'#31516a';label=v}
+   if(current==='shapesort'){fill=['#3b6175','#73538b','#39735e','#8b693d'][v];label=['●','▲','■','◆'][v]}
+   if(current==='orbitdots'){fill=v<g.next?'#294b3d':'#31516a';label=v}
+   if(current==='colormix'){fill=g.colors[v];label=['PINK','CYAN','LIME','VIOLET'][v]}
+   if(current==='symbolpairs'){fill=g.matched.includes(i)?'#294b3d':g.open.includes(i)?'#66528b':'#31516a';label=g.matched.includes(i)||g.open.includes(i)?g.cards[i]:'?'}
+   if(current==='pathpulse'){fill=g.path.includes(i)?'#4b8b65':g.blocked.has(i)?'#172638':'#31516a';label=i===0?'START':i===15?'END':g.blocked.has(i)?'×':''}
+   if(current==='tiletwist'){fill=v?'#31516a':'#101a2b';label=v||''}
+   exRect(r.x,r.y,r.w,r.h,fill);expandedText(label,r.x+r.w/2,r.y+r.h/2,current==='colormix'?10:20)
+  });
+  if(current==='colormix'){exRect(w*.18,h*.72,w*.64,32,g.colors[g.target]);expandedText('MATCH THIS COLOR',w/2,h*.78,11,'#07111c')}
+  return
+ }
+ if(current==='reflexgate'){g.time-=dt;g.phase+=dt*1.9*g.dir;if(g.phase>1||g.phase<0)g.dir*=-1;g.phase=Math.max(0,Math.min(1,g.phase));g.targetX=w*.12+g.phase*w*.76;if(g.time<=0){endGame('REFLEX GATE · '+g.hits+' HITS');return}expandedPanel('REFLEX GATE','TAP THE TARGET IN THE CENTER ZONE · '+g.hits+'/15');exRect(w*.12,h*.52,w*.76,14,'#263b50');exRect(w*.46,h*.48,w*.08,42,'#d8a84d');ctx.fillStyle='#65dff2';ctx.beginPath();ctx.arc(g.targetX,h*.55,15,0,Math.PI*2);ctx.fill();return}
+ if(current==='coincascade'){g.time-=dt;g.spawn+=dt;if(g.time<=0||g.lives<=0){endGame('COIN CASCADE · '+g.score);return}if(g.spawn>.55){g.spawn=0;g.coins.push({x:20+Math.random()*(w-40),y:-20,bad:Math.random()<.2})}g.coins.forEach(c=>c.y+=180*dt);g.coins=g.coins.filter(c=>{if(c.y>h-70&&Math.abs(c.x-g.basket)<54){if(c.bad)g.lives--;else g.score+=10;return false}return c.y<h+20});expandedPanel('COIN CASCADE','SCORE '+g.score+' · LIVES '+g.lives+' · '+Math.ceil(g.time)+'s');g.coins.forEach(c=>expandedText(c.bad?'✹':'🪙',c.x,c.y,22,c.bad?'#ff6688':'#ffcf70'));exRect(g.basket-45,h-62,90,16,'#65dff2');return}
+
  if(current==='starcatcher'){
   g.time-=dt;g.spawn+=dt;if(g.time<=0||g.lives<=0){endGame('STAR CATCHER · '+g.score);return}
   if(g.spawn>.48){g.spawn=0;g.stars.push({x:22+Math.random()*(w-44),y:-20,r:12+Math.random()*8,v:100+Math.random()*100,bomb:Math.random()<.22})}
@@ -611,7 +665,7 @@ function newGameDraw(dt,now){
 }
 function newGamePointer(p){
  const g=game,w=g.w,h=g.h;
- if(current==='starcatcher'){g.x=p.x;return}
+ if(current==='starcatcher'){g.x=p.x;return}if(current==='coincascade'){g.basket=p.x;return}
  if(current==='orbitescape'){g.ring=1-g.ring;return}
  if(current==='towerdrop'){
   const prev=g.blocks[g.blocks.length-1],m=g.moving,left=Math.max(prev.x,m.x),right=Math.min(prev.x+prev.w,m.x+m.w),width=right-left;
@@ -641,6 +695,17 @@ function newGamePointer(p){
  if(current==='crystalmines'){
   const i=g.rects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);if(i>=0&&!g.opened[i]&&g.turns>0){g.opened[i]=true;g.turns--;if(g.cells[i]){g.found++;g.score+=50}if(g.found>=5)endGame('CRYSTAL COLLECTOR!');else if(g.turns===0)endGame('EXPEDITION OVER!')}return
  }
+
+ if(current==='numberdash'){const i=g.rects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);if(i>=0&&g.tiles[i]===g.next){g.next++;g.score+=10;if(g.next>16)endGame('NUMBER DASH MASTER!')}return}
+ if(current==='sumduel'){const i=g.rects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);if(i>=0&&!g.picked.includes(i)){g.picked.push(i);if(g.picked.length===2){if(g.tiles[g.picked[0]]+g.tiles[g.picked[1]]===g.target){g.score+=20;g.tiles[g.picked[0]]=1+Math.floor(Math.random()*9);g.tiles[g.picked[1]]=1+Math.floor(Math.random()*9);g.target=8+Math.floor(Math.random()*10)}g.picked=[]}}return}
+ if(current==='shapesort'){const i=g.rects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);if(i>=0){if(g.shapes[i]===g.target){g.score+=10;g.shapes[i]=-1;if(g.shapes.every(v=>v===-1))endGame('SHAPE SORT PRO!')}else g.score=Math.max(0,g.score-5)}return}
+ if(current==='orbitdots'){const i=g.rects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);if(i>=0&&g.dots[i]===g.next){g.dots[i]=0;g.next++;g.score+=10;if(g.next>12)endGame('ORBIT COMPLETE!')}return}
+ if(current==='reflexgate'){if(Math.abs(g.targetX-g.w*.5)<g.w*.075){g.hits++;if(g.hits>=15)endGame('REFLEX MASTER!')}else g.hits=Math.max(0,g.hits-1);return}
+ if(current==='tiletwist'){const i=g.rects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h),z=g.tiles.indexOf(0);if(i>=0&&Math.abs(i%3-z%3)+Math.abs(Math.floor(i/3)-Math.floor(z/3))===1){[g.tiles[i],g.tiles[z]]=[g.tiles[z],g.tiles[i]];g.moves++;if(g.tiles.every((v,j)=>v===((j+1)%9)))endGame('TILE TWIST SOLVED!')}return}
+ if(current==='colormix'){const i=g.rects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);if(i>=0){if(i===g.target)g.score+=10;else g.score=Math.max(0,g.score-5);g.target=Math.floor(Math.random()*4)}return}
+ if(current==='symbolpairs'){const i=g.rects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h);if(i>=0&&!g.matched.includes(i)&&!g.open.includes(i)){g.open.push(i);if(g.open.length===2){g.moves++;if(g.cards[g.open[0]]===g.cards[g.open[1]])g.matched.push(...g.open);g.open=[];if(g.matched.length===16)endGame('PAIR PERFECT!')}}return}
+ if(current==='pathpulse'){const i=g.rects.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h),prev=g.path[g.path.length-1];if(i>=0&&!g.blocked.has(i)&&!g.path.includes(i)&&Math.abs(i%4-prev%4)+Math.abs(Math.floor(i/4)-Math.floor(prev/4))===1){g.path.push(i);g.moves++;if(i===15)endGame('PATH PULSE CLEARED!')}return}
+ if(current==='coincascade'){g.basket=p.x;return}
  if(current==='rhythmrail'){
   const d=Math.abs(g.phase-.5);if(d<.12){g.hits++;g.score+=10;if(g.hits>=15)endGame('PERFECT RHYTHM!')}else g.score=Math.max(0,g.score-3);return
  }
