@@ -145,9 +145,12 @@ function decodeFootball(){frame.src='https://omarelwan16.github.io/Penalty-Omar/
 function showOverlay(h,p,b='START GAME'){document.getElementById('overlayTitle').textContent=h;document.getElementById('overlayText').textContent=p;document.getElementById('startBtn').textContent=b;overlay.classList.remove('hidden')}
 function stop(){cancelAnimationFrame(raf);game=null}
 function choose(id){
+  const card=[...document.querySelectorAll('.card')].find(c=>c.dataset.game===id);
+  if(!card)return;
   stop();current=id;
   document.querySelectorAll('.card').forEach(c=>c.classList.toggle('active',c.dataset.game===id));
-  title.textContent=titles[id][0];sub.textContent=titles[id][1];hint.textContent=titles[id][2];
+  const info=titles[id]||[card.querySelector('.meta b')?.textContent?.toUpperCase()||'ARCADE GAME',card.querySelector('.meta span')?.textContent||'Arcade challenge','Select PLAY NOW to begin.'];
+  title.textContent=info[0];sub.textContent=info[1];hint.textContent=info[2]||'Select PLAY NOW to begin.';
   frame.classList.toggle('hidden',id!=='football');raceFrame.classList.toggle('hidden',id!=='race');canvas.classList.toggle('hidden',id==='football'||id==='race');if(id==='race')raceFrame.src='./race.html';
   document.getElementById('mazePad').classList.toggle('visible',id==='maze');
   overlay.classList.add('hidden');
