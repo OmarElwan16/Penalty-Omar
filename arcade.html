@@ -55,16 +55,23 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gameca
 @media(max-width:699px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{min-height:150px}.card .art{height:78px;font-size:40px}.stage{min-height:340px}}
 @media(orientation:landscape) and (max-height:520px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.stage{height:calc(100svh - 160px);min-height:190px}}
 </style><style id="all-device-arcade-v16">
-.grid{grid-auto-rows:1fr}.card{min-width:0;min-height:166px}.meta b{overflow-wrap:anywhere}
+.grid{grid-auto-rows:1fr;scroll-margin-top:12px}.card{min-width:0;min-height:166px;cursor:pointer;user-select:none;-webkit-user-select:none}.meta b{overflow-wrap:anywhere}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gamecanvas{touch-action:none;overscroll-behavior:contain}.stage{width:100%;min-height:340px}
 @media(min-width:1101px){.wrap{max-width:1320px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{min-height:178px}.card .art{height:104px}.stage{height:min(72vh,780px)}}
-@media(min-width:700px) and (max-width:1100px){.wrap{padding:clamp(18px,3vw,30px)}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{min-height:164px}.card .art{height:92px;font-size:48px}.meta{padding:10px}.meta b{font-size:13px}.meta span{font-size:10px}.stage{height:64dvh;min-height:390px}.playhead{padding:14px 18px}.back{min-height:44px;padding:10px 15px}}
+@media(min-width:700px) and (max-width:1100px){#new-games-label{font-size:11px;margin-top:20px}.wrap{padding:clamp(18px,3vw,30px)}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{min-height:164px}.card .art{height:92px;font-size:48px}.meta{padding:10px}.meta b{font-size:13px}.meta span{font-size:10px}.stage{height:64dvh;min-height:390px}.playhead{padding:14px 18px}.back{min-height:44px;padding:10px 15px}}
 @media(min-width:700px) and (max-width:1100px) and (orientation:portrait){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stage{height:56dvh;min-height:450px}}
-@media(max-width:699px){.wrap{padding:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{min-height:148px;border-radius:14px}.card .art{height:76px;font-size:40px}.meta{padding:9px}.meta b{font-size:12px}.meta span{font-size:10px;line-height:1.3}.stage{height:62dvh;min-height:340px}.playhead{padding:11px}.back{min-height:42px}}
+@media(max-width:699px){#new-games-label{font-size:10px;margin-top:14px}.wrap{padding:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{min-height:148px;border-radius:14px}.card .art{height:76px;font-size:40px}.meta{padding:9px}.meta b{font-size:12px}.meta span{font-size:10px;line-height:1.3}.stage{height:62dvh;min-height:340px}.playhead{padding:11px}.back{min-height:42px}}
 @media(max-height:520px) and (orientation:landscape){.wrap{padding:8px 14px}.top{margin-bottom:5px}.hero{padding:7px 0}.hero h1{font-size:30px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:9px 0}.card{min-height:112px}.card .art{height:52px;font-size:30px}.meta{padding:5px 7px}.stage{height:calc(100dvh - 145px);min-height:190px}.playarea{border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.card,.card .art{transition:none}.card:hover{transform:none}}
 </style></head><body><main class="wrap"><header class="top"><div class="brand"><div class="mark">✦</div><div>ZANZONI<small>ARCADE LAB</small></div></div><div class="private">● 16 GAMES · PLAY NOW</div></header><section class="hero"><div class="eyebrow">PLAY SOMETHING NEW</div><h1>Pick your next<br>high score.</h1><p>All eight games in one place. Pick a game and play on iPad, tablet, phone, or computer.</p></section>
-<section class="grid" id="cards"><button class="card active" data-game="football"><span class="tag">ORIGINAL</span><div class="art">⚽</div><div class="meta"><b>Penalty Omar</b><span>3D football • aim & curve</span></div></button><button class="card" data-game="dodge"><span class="tag">NEW</span><div class="art">⚡</div><div class="meta"><b>Neon Dodge</b><span>Reflexes • survive the fall</span></div></button><button class="card" data-game="space"><span class="tag">NEW</span><div class="art">🚀</div><div class="meta"><b>Star Patrol</b><span>Arcade shooter • defend the sky</span></div></button><button class="card" data-game="hoops"><span class="tag">NEW</span><div class="art">🏀</div><div class="meta"><b>Hoop Rush</b><span>Basketball • drag to shoot</span></div></button>
+<div class="eyebrow" id="new-games-label">NEW GAMES — PLAY THESE FIRST</div><section class="grid" id="cards" aria-label="All sixteen arcade games"><button class="card active" data-game="football"><span class="tag">ORIGINAL</span><div class="art">⚽</div><div class="meta"><b>Penalty Omar</b><span>3D football • aim & curve</span></div></button>
+<button class="card" data-game="quiz"><span class="tag">BRAIN GAME</span><div class="art">💡</div><div class="meta"><b>Quiz Test</b><span>Ten quick questions • test your knowledge</span></div></button>
+<button class="card" data-game="golf"><span class="tag">NEW</span><div class="art">⛳</div><div class="meta"><b>Mini Golf Tour</b><span>Drag to putt • complete three holes</span></div></button>
+<button class="card" data-game="glider"><span class="tag">NEW</span><div class="art">🪂</div><div class="meta"><b>Sky Glider</b><span>Tap to fly • weave through the gates</span></div></button>
+<button class="card" data-game="color"><span class="tag">NEW</span><div class="art">🎨</div><div class="meta"><b>Color Catch</b><span>Match each falling color • beat the clock</span></div></button>
+<button class="card" data-game="dodge"><span class="tag">NEW</span><div class="art">⚡</div><div class="meta"><b>Neon Dodge</b><span>Reflexes • survive the fall</span></div></button>
+<button class="card" data-game="space"><span class="tag">NEW</span><div class="art">🚀</div><div class="meta"><b>Star Patrol</b><span>Arcade shooter • defend the sky</span></div></button>
+<button class="card" data-game="hoops"><span class="tag">NEW</span><div class="art">🏀</div><div class="meta"><b>Hoop Rush</b><span>Basketball • drag to shoot</span></div></button>
 <button class="card" data-game="fruit"><span class="tag">KIDS</span><div class="art">🍓</div><div class="meta"><b>Fruit Fiesta</b><span>Quick taps • collect the fruit</span></div></button>
 <button class="card" data-game="memory"><span class="tag">ALL AGES</span><div class="art">🧠</div><div class="meta"><b>Memory Match</b><span>Find all the pairs • brain break</span></div></button>
 <button class="card" data-game="maze"><span class="tag">PUZZLE</span><div class="art">🧩</div><div class="meta"><b>Crystal Maze</b><span>Explore • collect • escape</span></div></button>
@@ -72,11 +79,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.gameca
 <button class="card" data-game="runner"><span class="tag">NEW</span><div class="art">🏃</div><div class="meta"><b>Pixel Dash</b><span>Jump • dodge • chase your high score</span></div></button>
 <button class="card" data-game="bubbles"><span class="tag">NEW</span><div class="art">🫧</div><div class="meta"><b>Bubble Burst</b><span>Pop colorful bubbles before time runs out</span></div></button>
 <button class="card" data-game="connect"><span class="tag">2 PLAYERS</span><div class="art">🔴</div><div class="meta"><b>Connect Four</b><span>Take turns • connect four in a row</span></div></button>
-<button class="card" data-game="bricks"><span class="tag">NEW</span><div class="art">🧱</div><div class="meta"><b>Brick Breaker</b><span>Move the paddle • clear every brick</span></div></button>
-<button class="card" data-game="glider"><span class="tag">NEW</span><div class="art">🪂</div><div class="meta"><b>Sky Glider</b><span>Tap to fly • weave through the gates</span></div></button>
-<button class="card" data-game="golf"><span class="tag">NEW</span><div class="art">⛳</div><div class="meta"><b>Mini Golf Tour</b><span>Drag to putt • complete three holes</span></div></button>
-<button class="card" data-game="color"><span class="tag">NEW</span><div class="art">🎨</div><div class="meta"><b>Color Catch</b><span>Match each falling color • beat the clock</span></div></button>
-<button class="card" data-game="quiz"><span class="tag">BRAIN GAME</span><div class="art">💡</div><div class="meta"><b>Quiz Quest</b><span>Ten quick questions • test your knowledge</span></div></button></section>
+<button class="card" data-game="bricks"><span class="tag">NEW</span><div class="art">🧱</div><div class="meta"><b>Brick Breaker</b><span>Move the paddle • clear every brick</span></div></button></section>
 <section class="playarea"><div class="playhead"><div><strong id="gameTitle">PENALTY OMAR</strong><br><span id="gameSub">Original 3D football game</span></div><button class="back" id="menuBtn">← GAME SELECT</button></div><div class="stage" id="stage"><iframe id="footballFrame" title="Penalty Omar game"></iframe><iframe id="raceFrame" title="Turbo Circuit 3D racing game" class="hidden"></iframe><canvas id="gameCanvas" class="gamecanvas hidden"></canvas><div id="mazePad" class="maze-pad" aria-label="Maze movement controls">
   <button class="up" data-dir="up" aria-label="Move up">↑</button>
   <button class="left" data-dir="left" aria-label="Move left">←</button>
@@ -96,7 +99,7 @@ bricks:['BRICK BREAKER','Classic paddle arcade','Move the paddle with your finge
 glider:['SKY GLIDER','A one-touch flying adventure','Tap the screen or press Space / ↑ to flap. Fly through the open gaps without touching the gates.'],
 golf:['MINI GOLF TOUR','A relaxing putting challenge','Drag back from the ball, then release to putt. Complete three little courses in as few strokes as you can.'],
 color:['COLOR CATCH','A fast color-matching challenge','Tap one of the three color pads at the bottom to match the falling orb. Keyboard: 1, 2, or 3.'],
-quiz:['QUIZ QUEST','Ten bite-sized questions','Tap an answer or press 1–4. See how many questions you can get right.']};
+quiz:['QUIZ TEST','Ten bite-sized questions','Tap an answer or press 1–4. See how many questions you can get right.']};
 let current='football',raf=0,game=null,keys={};
 function decodeFootball(){frame.src='https://omarelwan16.github.io/Penalty-Omar/index.html'}decodeFootball();
 function showOverlay(h,p,b='START GAME'){document.getElementById('overlayTitle').textContent=h;document.getElementById('overlayText').textContent=p;document.getElementById('startBtn').textContent=b;overlay.classList.remove('hidden')}
@@ -408,7 +411,7 @@ function drawGlider(dt){
 function createGolfGame(w,h){
  return{ball:{x:w*.17,y:h*.72,vx:0,vy:0,r:11},cup:{x:w*.82,y:h*.38,r:19},aim:null,strokes:0,holes:0,score:0,settle:0,obstacles:[{x:w*.45,y:h*.53,w:15,h:h*.18},{x:w*.63,y:h*.23,w:14,h:h*.16}]};
 }
-function beginGolfAim(p,e){const g=game;if(!g||current!=='golf'||g.over||g.aim||Math.hypot(p.x-g.ball.x,p.y-g.ball.y)>Math.max(52,g.ball.r*4))return;g.aim={x:p.x,y:p.y,pointerId:e.pointerId}}
+function beginGolfAim(p,e){const g=game;if(!g||current!=='golf'||g.over||g.aim||Math.hypot(p.x-g.ball.x,p.y-g.ball.y)>Math.max(60,g.ball.r*5))return;g.aim={x:p.x,y:p.y,pointerId:e.pointerId};try{canvas.setPointerCapture(e.pointerId)}catch{}}
 function finishGolfAim(p){
  const g=game;if(!g||!g.aim)return;const b=g.ball,dx=b.x-p.x,dy=b.y-p.y;const power=Math.min(600,Math.hypot(dx,dy)*3.2);if(power>24){const len=Math.hypot(dx,dy)||1;b.vx=dx/len*power;b.vy=dy/len*power;g.strokes++;}g.aim=null;
 }
