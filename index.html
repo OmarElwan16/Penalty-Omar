@@ -325,7 +325,7 @@ const STRIKER_SKIN_DATA='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAC
 function makeSkinnedStriker(){
  const root=new THREE.Group();scene.add(root);root.rotation.y=Math.PI;
  const texture=new THREE.TextureLoader().load(STRIKER_SKIN_DATA);
- texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.NearestFilter;texture.minFilter=THREE.NearestFilter;texture.generateMipmaps=false;
+ texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.NearestFilter;texture.minFilter=THREE.NearestFilter;texture.generateMipmaps=false;texture.premultiplyAlpha=false;texture.unpackAlignment=1;
  const material=new THREE.MeshBasicMaterial({map:texture,toneMapped:false});
  const parts={};
  function skinBox(px,py,pz,uvx,uvy,du,dv,dd,position,parent=root){
@@ -344,7 +344,7 @@ function makeSkinnedStriker(){
 }
 const keeper=makeAthlete({shirt:'#e7e9df',shorts:'#26313e',skin:'#9e6849',hair:'#1d1917',gloves:'#47554d'});keeper.root.position.set(0,0,goalZ+.22);keeper.saveReach=1;
 const kicker=makeSkinnedStriker();kicker.root.position.set(0,0,1.55);
-const STEVE_SKIN_DATA='./skins/steve.png';
+const STEVE_SKIN_DATA='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEOklEQVR4AexaT0gVQRj/ZpMudYpMQZOKIshTEeSl2ISyOkZIBkqHTmkE1UXoFORBgkjqGHSw6M8xUgMr6OIh6tIliDJT0LpmmGbb/J7ve4zDvLfjm3lvd2WXfm++mfm+b77vN9/u5u4GFHEcvzYSlsLp81fDUohwH/t0JAGIcPjGMTIBc0BDXT2ZgLmkw4qApCfhEl9GgAt768E2q4D1sIsuOVhVwLnrL8kEXnhmbpZM4Pkkt0GpezzmxuY7qBR+bW0nIKxtpcXaNlqoPUp/8ghqj1Bj93hYCnGTY1UBTzunyAQ1+AUKaCkMaDkUshW0LCd/U438JRrt35Fr+efwwb0EcD/O1ooAmwCReCgVAdnQP0kESEDyHTcnCyQg8bfvPhEAGbpxwoqAN++/E8CBQga4j1bgR0MoSUDy2nCiulYE2ETMO6/qmkhR55MgWxHQemA7ARwwZAD9jSKkGplpIFv0VZhIUeeTIFsRUCrQJVnmyzJTlHspvaTOWRFw5nETmYCkApLZQ5CQhUBC9ldakveFMHfxw4VQTudkvvjhAggZ49WEvlYwNnhCqOjr2UcqwrtEKuieECpeDJ4Uo9IHo7enmXqlD+CilCf/1pCKQxtGaPHD7Rwg688S9AD1fpg/zt6ZDoF8t9Do+lF9YwW07G4kgMo8YGsCuzM9O8AYz1ezNRJQzQDiXstIwMTnaQLKDQ62JrA/098NGOP5arYBziMVp5qbCBh+tYGA+YEBYnQNzRDr8knXPnsrVAEbAD4AyABk4MGeLaTi2f1BAjbuv0wA++V19BYxAA/7Ggjg2LjV7aPINFaAbrRpZxMB+jj3W+q2EcD9qBa+gCg923n4Amz1VT0rAlQDV/nC5m5XF6vsXf1ZE9D1s3XVwtzZ9qSTxVS21gSkMjuLoK0IKLb7Fv4Tr2JFQDWyeHSpsbCMEKIgV1qIJMD1ImNKQK8oIQRurwQShBAkb2U52WRrGtP9mXSKjUUSUMxQHf8y1KZ21yQLsZIwjOQ9P5c8yyAEciXhhYBKBlhp37ETgHIvliQqoticr3FvBEzM/aC1/J9g/usU+by+wJ+JlKixQJ5nQoXIH+qYSc6rFWzH668UZOjr83p/c39/Tl8f1/vwZYKuB3+APh5JQJTCep/3dgqklaiMgLTunK+4swrwxWRa/WQVkNad8xV3VgG+mEyrn6wC0rpzvuLOKsAXk2n1s+4qYK0b4Z2A5x+/hSrkE59V/6ICZGX5NMjL+/+o9bwTgAX52wDISUdFCEh60mp8FSGAvw1QF0qq7EwAfxvA5yy+AQDwTQCAd/kqWI/PdbbnlnXx7h/gPrdsx35ciXUmAAHg24Bdfa8hlgXYA2UZOxp5IcAxhljNvRHg8nosTga8ERBnEi5rOxOAt0Fp3X0Q50wAnKQZGQFp3j0fsWcV4IPFNPtIRAXg2wKgHCJdbf4DAAD//5lDsZcAAAAGSURBVAMAa7nCc6AKS7kAAAAASUVORK5CYII=';
 const skinToggle=document.querySelector('#skinToggle'),skinMenu=document.querySelector('#skinMenu');
 function applyPlayerSkin(name){
  const data=name==='steve'?STEVE_SKIN_DATA:STRIKER_SKIN_DATA;
