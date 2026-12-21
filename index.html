@@ -326,7 +326,7 @@ function makeSkinnedStriker(){
  const root=new THREE.Group();scene.add(root);root.rotation.y=Math.PI;
  const texture=new THREE.TextureLoader().load(STRIKER_SKIN_DATA);
  texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.NearestFilter;texture.minFilter=THREE.NearestFilter;texture.generateMipmaps=false;texture.premultiplyAlpha=false;texture.unpackAlignment=1;
- const material=new THREE.MeshBasicMaterial({map:texture,toneMapped:false,transparent:false,alphaTest:0,depthWrite:true,side:THREE.DoubleSide});
+ const material=new THREE.MeshBasicMaterial({map:texture,toneMapped:false,transparent:true,alphaTest:0.5,depthWrite:true,side:THREE.DoubleSide});
  const parts={};
  function skinBox(px,py,pz,uvx,uvy,du,dv,dd,position,parent=root){
  const geo=new THREE.BoxGeometry(px,py,pz);const uv=geo.attributes.uv,originalUV=uv.clone();
@@ -351,7 +351,7 @@ function applyPlayerSkin(name){
  const loader=new THREE.TextureLoader();
  loader.load(data,texture=>{
   texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.NearestFilter;texture.minFilter=THREE.NearestFilter;texture.generateMipmaps=false;texture.premultiplyAlpha=false;texture.unpackAlignment=1;
-  const previous=kicker.skinMaterial.map;kicker.skinMaterial.map=texture;kicker.skinMaterial.transparent=false;kicker.skinMaterial.alphaTest=0;kicker.skinMaterial.depthWrite=true;kicker.skinMaterial.needsUpdate=true;kicker.root.visible=true;
+  const previous=kicker.skinMaterial.map;kicker.skinMaterial.map=texture;kicker.skinMaterial.transparent=true;kicker.skinMaterial.alphaTest=0.5;kicker.skinMaterial.depthWrite=true;kicker.skinMaterial.needsUpdate=true;kicker.root.visible=true;
   if(previous&&previous!==texture)previous.dispose();
  },undefined,error=>{console.error('Penalty Omar skin failed to load:',name,error);skinToggle.textContent='SKIN LOAD ERROR';});
  try{localStorage.setItem('penaltyOmar.playerSkin',name)}catch{}
