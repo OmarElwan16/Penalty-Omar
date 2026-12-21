@@ -325,8 +325,8 @@ const STRIKER_SKIN_DATA='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAC
 function makeSkinnedStriker(){
  const root=new THREE.Group();scene.add(root);root.rotation.y=Math.PI;
  const texture=new THREE.TextureLoader().load(STRIKER_SKIN_DATA);
- texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.NearestFilter;texture.minFilter=THREE.NearestFilter;texture.generateMipmaps=false;texture.premultiplyAlpha=false;texture.unpackAlignment=1;
- const material=new THREE.MeshBasicMaterial({map:texture,toneMapped:false});
+ texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.NearestFilter;texture.minFilter=THREE.NearestFilter;texture.generateMipmaps=false;texture.premultiplyAlpha=false;texture.unpackAlignment=1;kicker.skinMaterial.alphaTest=name==='steve'?0.5:0;kicker.skinMaterial.needsUpdate=true;texture.unpackAlignment=1;
+ const material=new THREE.MeshBasicMaterial({map:texture,toneMapped:false,alphaTest:0.5,side:THREE.DoubleSide});
  const parts={};
  function skinBox(px,py,pz,uvx,uvy,du,dv,dd,position,parent=root){
  const geo=new THREE.BoxGeometry(px,py,pz);const uv=geo.attributes.uv,originalUV=uv.clone();
